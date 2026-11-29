@@ -394,7 +394,8 @@
     </div>
 
     <footer class="footer">
-        <p>&copy; 2026 <a href="/">Celulink</a> &middot; Distribuidora de accesorios y tecnología</p>
+        <p>Precios no incluyen envío &middot; Envío se cotiza al hacer pedido con tu agente de ventas</p>
+        <p style="margin-top:4px">&copy; 2026 <a href="/">Celulink</a> &middot; Distribuidora de accesorios y tecnología</p>
     </footer>
 
     <div class="print-footer-bar">celulink.mx &middot; Distribuidora de accesorios y tecnología &middot; Precios sujetos a cambio sin previo aviso</div>
@@ -444,7 +445,7 @@ function buildProductCard(p) {
     const imgSrc = p.archivo ? (PHOTO_BASE_URL + p.archivo) : '';
     const imgFallback = p.archivo ? (GITHUB_FALLBACK + p.archivo) : '';
     const pubFmt = formatMXN(p.precioPublico);
-    const plusFmt = formatMXN(p.listaG);
+    const diamFmt = formatMXN(p.listaM);
 
     const badge = isNuevo && isAgotado
         ? '<span class="badge-pronto">Próximamente</span>'
@@ -457,7 +458,7 @@ function buildProductCard(p) {
         : '<div class="img-placeholder" style="display:flex">📷</div>';
 
     const priceHtml = pubFmt
-        ? `<div class="price-public">${pubFmt}</div>${plusFmt ? `<div class="price-plus">⭐ Lista Plus: <strong>${plusFmt}</strong></div>` : ''}`
+        ? `<div class="price-public">${pubFmt}</div>${diamFmt && diamFmt !== pubFmt ? `<div class="price-plus">5+ pzas: <strong>${diamFmt}</strong></div>` : ''}`
         : '<div class="price-public" style="color:#94a3b8;font-size:13px">Sin precio</div>';
 
     return `
