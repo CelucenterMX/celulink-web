@@ -1406,7 +1406,7 @@
 </head>
 <body>
 <!-- HEADER VIEJO COMENTADO V0.2
-    <!-- Header REDISEÑO 2026 (oculta el .header viejo) -->
+    == Header REDISEÑO 2026 (oculta el .header viejo) ==
     <header class="header clk-hide" style="display:none">
         <a href="#" class="logo">
             <img src="celucenter_logo.png" alt="CeluCenter">
@@ -1505,9 +1505,8 @@
 
     <div class="container">
 
-        <!-- auth-panel comentado V0.2 (login se reactiva luego) -->
-<!--
-<!-- Auth Panel (inline) -->
+        <!-- auth-panel comentado V0.2 (login se reactiva luego)
+== Auth Panel (inline) ==
         <div class="auth-panel" id="authPanel">
             <div class="auth-panel-header">
                 <button class="auth-panel-close" id="btnClosePanel">&times;</button>
@@ -2000,7 +1999,11 @@
                 const linkWeb = (product.linkWeb || '').trim();
 
                 if (codigo && nombre) {
-                    const imagenUrl = archivo ? `${PHOTO_BASE_URL}${archivo}` : null;
+                    // .jpg files get blocked by Chrome ORB from GitHub raw; serve those from celulink.mx
+                    const isJpg = archivo && /\.jpe?g$/i.test(archivo);
+                    const imagenUrl = archivo
+                        ? (isJpg ? `https://celulink.mx/assets/accesorios/${archivo}` : `${PHOTO_BASE_URL}${archivo}`)
+                        : null;
 
                     processedProducts.push({
                         codigo, nombre, categoria,
@@ -2292,7 +2295,7 @@
                 <div class="product-card${product.existencias <= 0 ? ' agotado' : ''}">
                     <div class="product-image-wrapper${product.existencias <= 0 ? ' agotado' : ''}">
                         ${product.imagenUrl ?
-                            `<img src="${escapeHtml(product.imagenUrl)}" data-fallback="https://celulink.mx/assets/accesorios/${escapeHtml(product.archivo)}" alt="${escapeHtml(product.nombre)}" class="product-image" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fallback;}else{this.style.display='none';this.nextElementSibling.style.display='flex';}">` :
+                            `<img src="${escapeHtml(product.imagenUrl)}" data-fallback="${/\.jpe?g$/i.test(product.archivo) ? escapeHtml(PHOTO_BASE_URL + product.archivo) : 'https://celulink.mx/assets/accesorios/' + escapeHtml(product.archivo)}" alt="${escapeHtml(product.nombre)}" class="product-image" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fallback;}else{this.style.display='none';this.nextElementSibling.style.display='flex';}">` :
                             ''
                         }
                         <div class="product-image-placeholder" style="display: ${product.imagenUrl ? 'none' : 'flex'}">
