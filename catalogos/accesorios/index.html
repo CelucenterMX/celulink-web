@@ -1999,11 +1999,7 @@
                 const linkWeb = (product.linkWeb || '').trim();
 
                 if (codigo && nombre) {
-                    // .jpg files get blocked by Chrome ORB from GitHub raw; serve those from celulink.mx
-                    const isJpg = archivo && /\.jpe?g$/i.test(archivo);
-                    const imagenUrl = archivo
-                        ? (isJpg ? `https://celulink.mx/assets/accesorios/${archivo}` : `${PHOTO_BASE_URL}${archivo}`)
-                        : null;
+                    const imagenUrl = archivo ? `${PHOTO_BASE_URL}${archivo}` : null;
 
                     processedProducts.push({
                         codigo, nombre, categoria,
@@ -2295,7 +2291,7 @@
                 <div class="product-card${product.existencias <= 0 ? ' agotado' : ''}">
                     <div class="product-image-wrapper${product.existencias <= 0 ? ' agotado' : ''}">
                         ${product.imagenUrl ?
-                            `<img src="${escapeHtml(product.imagenUrl)}" data-fallback="${/\.jpe?g$/i.test(product.archivo) ? escapeHtml(PHOTO_BASE_URL + product.archivo) : 'https://celulink.mx/assets/accesorios/' + escapeHtml(product.archivo)}" alt="${escapeHtml(product.nombre)}" class="product-image" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fallback;}else{this.style.display='none';this.nextElementSibling.style.display='flex';}">` :
+                            `<img src="${escapeHtml(product.imagenUrl)}" data-fallback="https://celulink.mx/assets/accesorios/${escapeHtml(product.archivo)}" alt="${escapeHtml(product.nombre)}" class="product-image" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fallback;}else{this.style.display='none';this.nextElementSibling.style.display='flex';}">` :
                             ''
                         }
                         <div class="product-image-placeholder" style="display: ${product.imagenUrl ? 'none' : 'flex'}">
