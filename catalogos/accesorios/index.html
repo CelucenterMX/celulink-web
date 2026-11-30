@@ -1548,6 +1548,24 @@
         </div>
 -->
 
+        <!-- Banner Catálogo Digital -->
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#0B2545,#1e3c72);border-radius:14px;padding:16px 20px;margin-bottom:16px;flex-wrap:wrap;">
+            <div style="color:#fff;">
+                <div style="font-size:14px;font-weight:700;margin-bottom:2px;">Catálogo Digital</div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.7);">Navega por categoría o descarga como PDF</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-shrink:0;">
+                <a href="/catalogos/digital/" style="display:flex;align-items:center;gap:6px;padding:8px 16px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;border-radius:8px;text-decoration:none;font-size:12px;font-weight:600;font-family:Poppins,sans-serif;transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.25)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    Ver online
+                </a>
+                <a href="/catalogos/digital/?print=1" target="_blank" style="display:flex;align-items:center;gap:6px;padding:8px 16px;background:#E31837;color:#fff;border-radius:8px;text-decoration:none;font-size:12px;font-weight:600;font-family:Poppins,sans-serif;transition:background 0.2s;" onmouseover="this.style.background='#c0122d'" onmouseout="this.style.background='#E31837'">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    Descargar PDF
+                </a>
+            </div>
+        </div>
+
         <!-- Filters -->
         <div class="filters-section">
             <select id="categorySelect" class="category-select">
@@ -1698,7 +1716,7 @@
         // ============================================================
         const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyIMh3orFnX-huWtsWPYX3Olb-QGNg8U70SsFWrpHRhqCTTCl5sv-b0Ly7g7YJlYFzCYw/exec';
         const TOKEN = 'CELUCENTER_SECURE_2025';
-        const PHOTO_BASE_URL = 'https://celulink.mx/assets/accesorios/';
+        const PHOTO_BASE_URL = 'https://raw.githubusercontent.com/piztian/Accesorios-Celucenter/main/fotos/';
         // Cotización pública: ruta relativa del mismo proyecto (celulink-web)
         // Funciona tanto en localhost como en celulink.mx
         const DETAIL_PAGE_URL = 'detalle.html';
@@ -1982,9 +2000,7 @@
                 const linkWeb = (product.linkWeb || '').trim();
 
                 if (codigo && nombre) {
-                    // Quitar letra de color antes de .png (GAR142N.png → GAR142.png), solo si va precedida de numero
-                    const archivoFoto = archivo ? archivo.replace(/([0-9])[A-Z](\.png)$/i, '$1$2') : '';
-                    const imagenUrl = archivoFoto ? `${PHOTO_BASE_URL}${archivoFoto}` : null;
+                    const imagenUrl = archivo ? `${PHOTO_BASE_URL}${archivo}` : null;
 
                     processedProducts.push({
                         codigo, nombre, categoria,
@@ -2276,7 +2292,7 @@
                 <div class="product-card${product.existencias <= 0 ? ' agotado' : ''}">
                     <div class="product-image-wrapper${product.existencias <= 0 ? ' agotado' : ''}">
                         ${product.imagenUrl ?
-                            `<img src="${escapeHtml(product.imagenUrl)}" data-fallback="https://raw.githubusercontent.com/piztian/Accesorios-Celucenter/main/fotos/${escapeHtml(product.archivo)}" alt="${escapeHtml(product.nombre)}" class="product-image" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fallback;}else{this.style.display='none';this.nextElementSibling.style.display='flex';}">` :
+                            `<img src="${escapeHtml(product.imagenUrl)}" data-fallback="https://celulink.mx/assets/accesorios/${escapeHtml(product.archivo)}" alt="${escapeHtml(product.nombre)}" class="product-image" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fallback;}else{this.style.display='none';this.nextElementSibling.style.display='flex';}">` :
                             ''
                         }
                         <div class="product-image-placeholder" style="display: ${product.imagenUrl ? 'none' : 'flex'}">
