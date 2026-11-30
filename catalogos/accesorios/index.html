@@ -2916,12 +2916,13 @@
                 showError('No se pudieron cargar los datos del catalogo.');
             }
 
-            // Auth panel buttons
-            document.getElementById('btnClosePanel').addEventListener('click', closeModal);
-            document.getElementById('tabRegister').addEventListener('click', function() { switchTab('register'); });
-            document.getElementById('tabLogin').addEventListener('click', function() { switchTab('login'); });
-            document.getElementById('btnRegister').addEventListener('click', doRegister);
-            document.getElementById('btnLogin').addEventListener('click', doLogin);
+            // Auth panel buttons (panel is commented out in V0.2, guard against null)
+            const _btn = id => document.getElementById(id);
+            if (_btn('btnClosePanel')) _btn('btnClosePanel').addEventListener('click', closeModal);
+            if (_btn('tabRegister')) _btn('tabRegister').addEventListener('click', function() { switchTab('register'); });
+            if (_btn('tabLogin')) _btn('tabLogin').addEventListener('click', function() { switchTab('login'); });
+            if (_btn('btnRegister')) _btn('btnRegister').addEventListener('click', doRegister);
+            if (_btn('btnLogin')) _btn('btnLogin').addEventListener('click', doLogin);
 
             // Open modal - use delegation for dynamic buttons
             document.addEventListener('click', function(e) {
