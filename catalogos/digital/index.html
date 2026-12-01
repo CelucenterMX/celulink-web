@@ -14,6 +14,7 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js" defer></script>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -313,6 +314,9 @@
             .cat-section-title { font-size: 15px; }
         }
 
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .spin { animation: spin 1s linear infinite; }
+
         /* ===== PRINT ===== */
         @media print {
             body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -340,6 +344,7 @@
 </head>
 <body>
 
+    <main id="pdfContent">
     <!-- PRINT HEADER -->
     <div class="print-header" id="printHeader">
         <img src="/assets/celulink-logo.png" class="print-logo" alt="Celulink">
@@ -363,8 +368,8 @@
         </div>
         <div class="header-right">
             <span class="product-count" id="productCount"></span>
-            <button class="btn-print" onclick="window.print()">
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <button class="btn-print" id="btnDownloadPDF" onclick="downloadPDF(this)">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 Descargar PDF
             </button>
         </div>
@@ -399,6 +404,7 @@
     </footer>
 
     <div class="print-footer-bar">celulink.mx &middot; Distribuidora de accesorios y tecnología &middot; Precios sujetos a cambio sin previo aviso</div>
+    </main>
 
 <script>
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyIMh3orFnX-huWtsWPYX3Olb-QGNg8U70SsFWrpHRhqCTTCl5sv-b0Ly7g7YJlYFzCYw/exec';
@@ -419,6 +425,49 @@ const DEFAULT_ICON = '📦';
 
 const params = new URLSearchParams(location.search);
 const autoPrint = params.get('print') === '1';
+
+async function downloadPDF(btn) {
+    if (btn.disabled) return;
+    const origText = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="spin"><circle cx="12" cy="12" r="10" stroke-dasharray="31.4 31.4"/></svg> Generando…';
+
+    // Wait for all images to load
+    const imgs = document.querySelectorAll('#catalogContainer img.product-img');
+    imgs.forEach(img => img.loading = 'eager');
+    await Promise.all(Array.from(imgs).map(img =>
+        img.complete ? Promise.resolve() : new Promise(r => { img.onload = r; img.onerror = r; })
+    ));
+
+    const catLabel = activeFilter === 'ALL' ? 'Catalogo-Completo' : activeFilter.replace(/\s+/g, '-');
+    const dateStr = new Date().toLocaleDateString('es-MX', { day:'2-digit', month:'2-digit', year:'numeric' }).replace(/\//g, '-');
+
+    const element = document.getElementById('catalogContainer');
+    const header = document.getElementById('printHeader');
+    const footer = document.querySelector('.print-footer-bar');
+    header.style.display = 'flex';
+    if (footer) footer.style.display = 'block';
+
+    try {
+        await html2pdf().set({
+            margin: [8, 8, 12, 8],
+            filename: `Celulink-${catLabel}-${dateStr}.pdf`,
+            image: { type: 'jpeg', quality: 0.92 },
+            html2canvas: { scale: 2, useCORS: true, allowTaint: true, logging: false },
+            jsPDF: { unit: 'mm', format: 'letter', orientation: 'portrait' },
+            pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+        }).from(document.getElementById('pdfContent')).save();
+    } catch (e) {
+        console.error('PDF error:', e);
+        // Fallback to print dialog
+        window.print();
+    }
+
+    header.style.display = '';
+    if (footer) footer.style.display = '';
+    btn.disabled = false;
+    btn.innerHTML = origText;
+}
 
 function stripAccents(s) {
     return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -526,16 +575,13 @@ function renderProducts() {
         }
     }
 
-    // Auto-print
-    if (autoPrint && !window._printed) {
-        window._printed = true;
-        const images = container.querySelectorAll('img.product-img');
-        images.forEach(img => img.loading = 'eager');
-        const loaded = Array.from(images).map(img =>
-            img.complete ? Promise.resolve() : new Promise(r => { img.onload = r; img.onerror = r; })
-        );
-        Promise.all(loaded).then(() => setTimeout(() => window.print(), 400));
-        setTimeout(() => window.print(), 6000);
+    // Auto-download PDF via hash or ?print=1
+    if ((autoPrint || location.hash === '#pdf') && !window._pdfTriggered) {
+        window._pdfTriggered = true;
+        setTimeout(() => {
+            const btn = document.getElementById('btnDownloadPDF');
+            if (btn) downloadPDF(btn);
+        }, 1500);
     }
 }
 
