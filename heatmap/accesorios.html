@@ -138,8 +138,8 @@ document.querySelectorAll('.preset').forEach(p => {
 function colorClass(value, vista) {
   if (vista === 'tickets') {
     if (value === 0) return 'cell cell-red';
-    if (value <= 5) return 'cell cell-green1';
-    if (value <= 15) return 'cell cell-green2';
+    if (value <= 2) return 'cell cell-green1';
+    if (value <= 4) return 'cell cell-green2';
     return 'cell cell-green3';
   } else {
     if (value === 0) return 'cell cell-red';
@@ -217,9 +217,9 @@ function render() {
     document.getElementById('legend').innerHTML = `
       <strong>Leyenda:</strong>
       <div class="legend-item"><div class="dot" style="background:#FF5252"></div> Sin venta</div>
-      <div class="legend-item"><div class="dot" style="background:#66BB6A"></div> 1&ndash;5 tickets</div>
-      <div class="legend-item"><div class="dot" style="background:#2E7D32"></div> 6&ndash;15 tickets</div>
-      <div class="legend-item"><div class="dot" style="background:#1B5E20"></div> 16+ tickets</div>
+      <div class="legend-item"><div class="dot" style="background:#66BB6A"></div> 1&ndash;2 tickets</div>
+      <div class="legend-item"><div class="dot" style="background:#2E7D32"></div> 3&ndash;4 tickets</div>
+      <div class="legend-item"><div class="dot" style="background:#1B5E20"></div> 5+ tickets</div>
     `;
   } else {
     document.getElementById('legend').innerHTML = `
