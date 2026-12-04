@@ -74,9 +74,40 @@
   .modal-tbl .r { text-align:right; }
   .modal-total { margin-top:10px; padding:9px 12px; background:#E3F2FD; border-radius:6px; font-size:12px; font-weight:700; display:flex; justify-content:space-between; color:#1a237e; }
   .modal-empty { color:#aaa; font-size:12px; padding:20px 0; text-align:center; }
+  /* Password overlay */
+  #pw-overlay { position:fixed; inset:0; background:#1a237e; z-index:9999; display:flex; align-items:center; justify-content:center; }
+  #pw-box { background:white; border-radius:12px; padding:36px 40px; text-align:center; max-width:340px; width:90%; box-shadow:0 8px 32px rgba(0,0,0,.35); }
+  #pw-box h2 { color:#1a237e; font-size:18px; margin-bottom:6px; }
+  #pw-box p { color:#666; font-size:13px; margin-bottom:20px; }
+  #pw-input { width:100%; padding:10px 14px; border:2px solid #c5cae9; border-radius:6px; font-size:15px; text-align:center; letter-spacing:3px; outline:none; margin-bottom:12px; }
+  #pw-input:focus { border-color:#1a237e; }
+  #pw-btn { width:100%; padding:11px; background:#1a237e; color:white; border:none; border-radius:6px; font-size:14px; font-weight:700; cursor:pointer; }
+  #pw-btn:hover { background:#283593; }
+  #pw-error { color:#f44336; font-size:12px; margin-top:8px; display:none; }
 </style>
 </head>
 <body>
+
+<div id="pw-overlay">
+  <div id="pw-box">
+    <h2>🔒 Heatmap Accesorios</h2>
+    <p>Ingresa la contraseña para acceder</p>
+    <input type="password" id="pw-input" placeholder="Contraseña" onkeydown="if(event.key==='Enter')checkPw()">
+    <button id="pw-btn" onclick="checkPw()">Entrar</button>
+    <div id="pw-error">Contraseña incorrecta</div>
+  </div>
+</div>
+<script>
+(function(){
+  var k='heatmap_access',v='HeatM4p001';
+  if(sessionStorage.getItem(k)===v)document.getElementById('pw-overlay').style.display='none';
+})();
+function checkPw(){
+  var v='HeatM4p001',i=document.getElementById('pw-input');
+  if(i.value===v){sessionStorage.setItem('heatmap_access',v);document.getElementById('pw-overlay').style.display='none';}
+  else{document.getElementById('pw-error').style.display='block';i.value='';i.focus();}
+}
+</script>
 
 <h1>Heatmap Ventas Accesorios</h1>
 <div class="subtitle" id="subtitle">Cargando...</div>
