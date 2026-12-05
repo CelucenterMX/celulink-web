@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heatmaps de Ventas — Celucenter</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f0f2f5; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+  /* Password overlay */
+  #pw-overlay { position: fixed; inset: 0; background: #1a237e; z-index: 9999; display: flex; align-items: center; justify-content: center; }
+  #pw-box { background: white; border-radius: 12px; padding: 36px 40px; text-align: center; max-width: 340px; width: 90%; box-shadow: 0 8px 32px rgba(0,0,0,.35); }
+  #pw-box h2 { color: #1a237e; font-size: 18px; margin-bottom: 6px; }
+  #pw-box p { color: #666; font-size: 13px; margin-bottom: 20px; }
+  #pw-input { width: 100%; padding: 10px 14px; border: 2px solid #c5cae9; border-radius: 6px; font-size: 15px; text-align: center; letter-spacing: 3px; outline: none; margin-bottom: 12px; }
+  #pw-input:focus { border-color: #1a237e; }
+  #pw-btn { width: 100%; padding: 11px; background: #1a237e; color: white; border: none; border-radius: 6px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  #pw-btn:hover { background: #283593; }
+  #pw-error { color: #f44336; font-size: 12px; margin-top: 8px; display: none; }
+
+  /* Tab bar */
+  .tab-bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 16px 0;
+    background: #1a237e;
+    flex-shrink: 0;
+  }
+  .tab-bar .logo {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255,255,255,.6);
+    margin-right: 12px;
+    white-space: nowrap;
+  }
+  .tab {
+    padding: 8px 20px;
+    border-radius: 8px 8px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    background: rgba(255,255,255,.12);
+    color: rgba(255,255,255,.75);
+    transition: all .15s;
+    white-space: nowrap;
+  }
+  .tab:hover { background: rgba(255,255,255,.22); color: white; }
+  .tab.active { color: #fff; }
+  .tab[data-tab="cotizaciones"].active { background: #283593; }
+  .tab[data-tab="accesorios"].active   { background: #1565C0; }
+  .tab[data-tab="equipos"].active      { background: #1B5E20; }
+
+  /* Iframe container */
+  .frames { flex: 1; position: relative; overflow: hidden; }
+  .frame-wrap {
+    display: none;
+    position: absolute;
+    inset: 0;
+  }
+  .frame-wrap.active { display: block; }
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+</style>
+</head>
+<body>
+
+<div id="pw-overlay">
+  <div id="pw-box">
+    <h2>🔒 Heatmaps Celucenter</h2>
+    <p>Ingresa la contraseña para acceder</p>
+    <input type="password" id="pw-input" placeholder="Contraseña" onkeydown="if(event.key==='Enter')checkPw()">
+    <button id="pw-btn" onclick="checkPw()">Entrar</button>
+    <div id="pw-error">Contraseña incorrecta</div>
+  </div>
+</div>
+
+<div class="tab-bar">
+  <span class="logo">📊 Celucenter</span>
+  <button class="tab active" data-tab="cotizaciones" onclick="switchTab('cotizaciones')">📋 Cotizaciones</button>
+  <button class="tab" data-tab="accesorios"   onclick="switchTab('accesorios')">📦 Accesorios</button>
+  <button class="tab" data-tab="equipos"      onclick="switchTab('equipos')">📱 Equipos</button>
+</div>
+
+<div class="frames">
+  <div class="frame-wrap active" id="frame-cotizaciones">
+    <iframe id="if-cotizaciones" src="cotizaciones.html" title="Cotizaciones"></iframe>
+  </div>
+  <div class="frame-wrap" id="frame-accesorios">
+    <iframe id="if-accesorios" src="" title="Accesorios"></iframe>
+  </div>
+  <div class="frame-wrap" id="frame-equipos">
+    <iframe id="if-equipos" src="" title="Equipos"></iframe>
+  </div>
+</div>
+
+<script>
+(function(){
+  var k='heatmap_access',v='HeatM4p001';
+  if(sessionStorage.getItem(k)===v) document.getElementById('pw-overlay').style.display='none';
+})();
+
+function checkPw(){
+  var v='HeatM4p001', i=document.getElementById('pw-input');
+  if(i.value===v){
+    sessionStorage.setItem('heatmap_access',v);
+    document.getElementById('pw-overlay').style.display='none';
+  } else {
+    document.getElementById('pw-error').style.display='block';
+    i.value=''; i.focus();
+  }
+}
+
+var loaded = { cotizaciones: true, accesorios: false, equipos: false };
+var current = 'cotizaciones';
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelector('.tab[data-tab="'+tab+'"]').classList.add('active');
+  document.querySelectorAll('.frame-wrap').forEach(f => f.classList.remove('active'));
+  document.getElementById('frame-'+tab).classList.add('active');
+
+  // Lazy-load iframe on first open
+  if (!loaded[tab]) {
+    var iframe = document.getElementById('if-'+tab);
+    iframe.src = tab + '.html?nopw=1';
+    loaded[tab] = true;
+  }
+  current = tab;
+}
+</script>
+</body>
+</html>

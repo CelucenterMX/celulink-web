@@ -100,7 +100,7 @@
 <script>
 (function(){
   var k='heatmap_access',v='HeatM4p001';
-  if(sessionStorage.getItem(k)===v)document.getElementById('pw-overlay').style.display='none';
+  if(new URLSearchParams(location.search).get('nopw')==='1'||sessionStorage.getItem(k)===v)document.getElementById('pw-overlay').style.display='none';
 })();
 function checkPw(){
   var v='HeatM4p001',i=document.getElementById('pw-input');
