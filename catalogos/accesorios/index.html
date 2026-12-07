@@ -2206,10 +2206,10 @@
                 if (lista === 'TODAS') {
                     // Mostrar TODAS las listas
                     const allListsRaw = [
-                        { name: 'Diamante',  value: formatMXN(product.listaM),  num: parsePrice(product.listaM)  || 0 },
-                        { name: 'Mayoreo G', value: formatMXN(product.listaG),  num: parsePrice(product.listaG)  || 0 },
-                        { name: 'Pro',       value: formatMXN(product.listaF),  num: parsePrice(product.listaF)  || 0 },
-                        { name: 'Plus',      value: formatMXN(product.lista2x), num: parsePrice(product.lista2x) || 0 },
+                        { name: 'Diamante',  value: parsePrice(product.listaM)  ? formatMXN(parsePrice(product.listaM))  : null, num: parsePrice(product.listaM)  || 0 },
+                        { name: 'Mayoreo G', value: parsePrice(product.listaG)  ? formatMXN(parsePrice(product.listaG))  : null, num: parsePrice(product.listaG)  || 0 },
+                        { name: 'Pro',       value: parsePrice(product.listaF)  ? formatMXN(parsePrice(product.listaF))  : null, num: parsePrice(product.listaF)  || 0 },
+                        { name: 'Plus',      value: parsePrice(product.lista2x) ? formatMXN(parsePrice(product.lista2x)) : null, num: parsePrice(product.lista2x) || 0 },
                     ].filter(l => l.value);
 
                     // Máximo real de las listas visibles
@@ -2238,16 +2238,16 @@
                     let listName = '';
 
                     if (lista === 'M') {
-                        price = product.listaM;
+                        price = product.listaM || product.listaG || product.listaF || product.precioPublico;
                         listName = 'Diamante';
                     } else if (lista === 'G') {
-                        price = product.listaG;
+                        price = product.listaG || product.listaF || product.precioPublico;
                         listName = 'Mayoreo G';
                     } else if (lista === 'F') {
-                        price = product.listaF;
+                        price = product.listaF || product.precioPublico;
                         listName = 'Pro';
                     } else if (lista === '2X') {
-                        price = product.lista2x;
+                        price = product.lista2x || product.precioPublico;
                         listName = 'Plus';
                     }
 
