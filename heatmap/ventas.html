@@ -52,6 +52,7 @@
   .tab[data-tab="cotizaciones"].active { background: #283593; }
   .tab[data-tab="accesorios"].active   { background: #1565C0; }
   .tab[data-tab="equipos"].active      { background: #1B5E20; }
+  .tab[data-tab="actividad"].active    { background: #37474F; }
 
   /* Iframe container */
   .frames { flex: 1; position: relative; overflow: hidden; }
@@ -85,6 +86,7 @@
   <button class="tab active" data-tab="cotizaciones" onclick="switchTab('cotizaciones')">📋 Cotizaciones</button>
   <button class="tab" data-tab="accesorios"   onclick="switchTab('accesorios')">📦 Accesorios</button>
   <button class="tab" data-tab="equipos"      onclick="switchTab('equipos')">📱 Equipos</button>
+  <button class="tab" data-tab="actividad"   onclick="switchTab('actividad')">🗓️ Actividad</button>
 </div>
 
 <div class="frames">
@@ -96,6 +98,9 @@
   </div>
   <div class="frame-wrap" id="frame-equipos">
     <iframe id="if-equipos" src="" title="Equipos"></iframe>
+  </div>
+  <div class="frame-wrap" id="frame-actividad">
+    <iframe id="if-actividad" src="" title="Actividad"></iframe>
   </div>
 </div>
 
@@ -116,7 +121,7 @@ function checkPw(){
   }
 }
 
-var loaded = { cotizaciones: true, accesorios: false, equipos: false };
+var loaded = { cotizaciones: true, accesorios: false, equipos: false, actividad: false };
 var current = 'cotizaciones';
 
 function switchTab(tab) {
