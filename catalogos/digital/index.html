@@ -133,6 +133,33 @@
             z-index: 50;
         }
         .filter-bar::-webkit-scrollbar { display: none; }
+
+        /* ===== INFO BANNER ===== */
+        .info-banner {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, rgba(0,165,212,0.06), rgba(11,37,69,0.04));
+            border-bottom: 1px solid rgba(0,165,212,0.12);
+            padding: 10px 24px;
+            font-size: 13px;
+            color: #334155;
+            line-height: 1.4;
+        }
+        .info-banner-icon { font-size: 16px; flex-shrink: 0; }
+        .info-banner strong { color: #0B2545; }
+        .info-banner-close {
+            margin-left: auto;
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: #94a3b8;
+            cursor: pointer;
+            padding: 0 4px;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+        .info-banner-close:hover { color: #475569; }
         .filter-pills {
             display: flex;
             gap: 8px;
@@ -489,6 +516,7 @@
             .filter-bar { padding: 10px 12px; }
             .pill { padding: 5px 12px; font-size: 11px; }
             .content { padding: 16px 10px 60px; }
+            .info-banner { padding: 8px 12px; font-size: 12px; gap: 8px; }
             .product-grid, .skeleton-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
             .product-card { border-radius: 12px; }
             .product-img { padding: 10px; }
@@ -579,6 +607,13 @@
         <div class="filter-pills" id="filterPills">
             <button class="pill active" data-cat="ALL">Todos</button>
         </div>
+    </div>
+
+    <!-- INFO BANNER -->
+    <div class="info-banner" id="infoBanner">
+        <span class="info-banner-icon">💎</span>
+        <span><strong>5+ piezas de cualquier accesorio</strong> = mejor precio en todo tu pedido. Puedes mezclar productos.</span>
+        <button class="info-banner-close" onclick="this.parentElement.style.display='none'" aria-label="Cerrar">&times;</button>
     </div>
 
     <!-- CONTENT -->
