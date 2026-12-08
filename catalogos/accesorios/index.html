@@ -1992,7 +1992,7 @@
                 const listaF = product.listaF || '';
                 const lista2x = product.lista2x || '';
                 const precioPublico = product.precioPublico || '';
-                const archivo = (product.archivo || '').trim();
+                const archivo = (product.archivo || '').trim() || (product.codigo ? product.codigo + '.jpg' : '');
                 const almacen = (product.almacen || 'LAFT').trim();
                 const nuevo = product.nuevo === true;
                 const existencias = typeof product.existencias === 'number' ? product.existencias : parseInt(product.existencias) || 0;
