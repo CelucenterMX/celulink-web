@@ -1716,9 +1716,40 @@
         const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyIMh3orFnX-huWtsWPYX3Olb-QGNg8U70SsFWrpHRhqCTTCl5sv-b0Ly7g7YJlYFzCYw/exec';
         const TOKEN = 'CELUCENTER_SECURE_2025';
         const PHOTO_BASE_URL = 'https://raw.githubusercontent.com/piztian/Accesorios-Celucenter/main/fotos/';
+        const GITHUB_FALLBACK = 'https://celulink.mx/assets/accesorios/';
+        const IMG_EXTENSIONS = ['.jpg', '.png', '.webp', '.jpeg'];
+        const IMG_BASES = [PHOTO_BASE_URL, GITHUB_FALLBACK];
         // Cotización pública: ruta relativa del mismo proyecto (celulink-web)
         // Funciona tanto en localhost como en celulink.mx
         const DETAIL_PAGE_URL = 'detalle.html';
+
+        function tryNextImage(img) {
+            if (!img.dataset.attempts) img.dataset.attempts = '0';
+            var attempt = parseInt(img.dataset.attempts);
+            var codigo = img.dataset.codigo || '';
+            var archivo = img.dataset.archivo || '';
+            var urls = [];
+            if (archivo) {
+                IMG_BASES.forEach(function(base) { urls.push(base + archivo); });
+            }
+            if (codigo) {
+                IMG_EXTENSIONS.forEach(function(ext) {
+                    IMG_BASES.forEach(function(base) { urls.push(base + codigo + ext); });
+                });
+                IMG_EXTENSIONS.forEach(function(ext) {
+                    IMG_BASES.forEach(function(base) { urls.push(base + encodeURIComponent(codigo) + ext); });
+                });
+            }
+            urls = urls.filter(function(u, i) { return urls.indexOf(u) === i; });
+            attempt++;
+            img.dataset.attempts = String(attempt);
+            if (attempt < urls.length) {
+                img.src = urls[attempt];
+            } else {
+                img.style.display = 'none';
+                img.nextElementSibling.style.display = 'flex';
+            }
+        }
 
         // ============================================================
         // STATE
@@ -1992,14 +2023,14 @@
                 const listaF = product.listaF || '';
                 const lista2x = product.lista2x || '';
                 const precioPublico = product.precioPublico || '';
-                const archivo = (product.archivo || '').trim() || (product.codigo ? product.codigo + '.jpg' : '');
+                const archivo = (product.archivo || '').trim();
                 const almacen = (product.almacen || 'LAFT').trim();
                 const nuevo = product.nuevo === true;
                 const existencias = typeof product.existencias === 'number' ? product.existencias : parseInt(product.existencias) || 0;
                 const linkWeb = (product.linkWeb || '').trim();
 
                 if (codigo && nombre) {
-                    const imagenUrl = archivo ? `${PHOTO_BASE_URL}${archivo}` : null;
+                    const imagenUrl = archivo ? `${PHOTO_BASE_URL}${archivo}` : (product.codigo ? `${PHOTO_BASE_URL}${product.codigo}.jpg` : null);
 
                     processedProducts.push({
                         codigo, nombre, categoria,
@@ -2291,7 +2322,7 @@
                 <div class="product-card${product.existencias <= 0 ? ' agotado' : ''}">
                     <div class="product-image-wrapper${product.existencias <= 0 ? ' agotado' : ''}">
                         ${product.imagenUrl ?
-                            `<img src="${escapeHtml(product.imagenUrl)}" data-fallback="https://celulink.mx/assets/accesorios/${escapeHtml(product.archivo)}" alt="${escapeHtml(product.nombre)}" class="product-image" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fallback;}else{this.style.display='none';this.nextElementSibling.style.display='flex';}">` :
+                            `<img src="${escapeHtml(product.imagenUrl)}" data-codigo="${escapeHtml(product.codigo)}" data-archivo="${escapeHtml(product.archivo)}" alt="${escapeHtml(product.nombre)}" class="product-image" loading="lazy" onerror="tryNextImage(this)">` :
                             ''
                         }
                         <div class="product-image-placeholder" style="display: ${product.imagenUrl ? 'none' : 'flex'}">

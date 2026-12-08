@@ -730,24 +730,64 @@ let categoryGroups = {};
 let categoryOrder = [];
 let activeFilter = (params.get('cat') || 'ALL').trim().toUpperCase();
 
+const IMG_EXTENSIONS = ['.jpg', '.png', '.webp', '.jpeg'];
+const IMG_BASES = [PHOTO_BASE_URL, GITHUB_FALLBACK];
+
+function tryNextImage(img) {
+    if (!img.dataset.attempts) img.dataset.attempts = '0';
+    var attempt = parseInt(img.dataset.attempts);
+    var codigo = img.dataset.codigo || '';
+    var archivo = img.dataset.archivo || '';
+
+    // Build list of URLs to try
+    var urls = [];
+    // First: original archivo with both bases
+    if (archivo) {
+        IMG_BASES.forEach(function(base) { urls.push(base + archivo); });
+    }
+    // Then: codigo with all extensions and both bases
+    if (codigo) {
+        IMG_EXTENSIONS.forEach(function(ext) {
+            IMG_BASES.forEach(function(base) { urls.push(base + codigo + ext); });
+        });
+        // Also try URL-encoded spaces as %20
+        IMG_EXTENSIONS.forEach(function(ext) {
+            IMG_BASES.forEach(function(base) { urls.push(base + encodeURIComponent(codigo) + ext); });
+        });
+    }
+    // Deduplicate
+    urls = urls.filter(function(u, i) { return urls.indexOf(u) === i; });
+
+    attempt++;
+    img.dataset.attempts = String(attempt);
+
+    // Skip the URL that just failed (attempt 1 = first src already tried)
+    if (attempt < urls.length) {
+        img.src = urls[attempt];
+    } else {
+        img.style.display = 'none';
+        img.nextElementSibling.style.display = 'flex';
+    }
+}
+
 function buildProductCard(p) {
     const stock = typeof p.existencias === 'number' ? p.existencias : parseInt(p.existencias) || 0;
     const isAgotado = stock <= 0;
     const isNuevo = p.nuevo === true;
-    const archivo = p.archivo || (p.codigo ? p.codigo + '.jpg' : '');
-    const imgSrc = archivo ? (PHOTO_BASE_URL + archivo) : '';
-    const imgFallback = archivo ? (GITHUB_FALLBACK + archivo) : '';
+    const archivo = p.archivo || '';
+    const codigo = p.codigo || '';
     const pubFmt = formatMXN(p.precioPublico);
     const diamFmt = formatMXN(p.listaM);
-    const code = p.codigo || '';
+    const code = codigo;
 
     const badge = isNuevo && isAgotado
         ? '<span class="badge-pronto">Próximamente</span>'
         : isNuevo ? '<span class="badge-nuevo">NUEVO</span>'
         : isAgotado ? '<span class="badge-agotado">Agotado</span>' : '';
 
+    const imgSrc = archivo ? (PHOTO_BASE_URL + archivo) : (codigo ? (PHOTO_BASE_URL + codigo + '.jpg') : '');
     const imgHtml = imgSrc
-        ? `<img src="${escapeHtml(imgSrc)}" data-fallback="${escapeHtml(imgFallback)}" alt="${escapeHtml(p.nombre||'')}" class="product-img" loading="lazy" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fallback;}else{this.style.display='none';this.nextElementSibling.style.display='flex';}">
+        ? `<img src="${escapeHtml(imgSrc)}" data-codigo="${escapeHtml(codigo)}" data-archivo="${escapeHtml(archivo)}" alt="${escapeHtml(p.nombre||'')}" class="product-img" loading="lazy" onerror="tryNextImage(this)">
            <div class="img-placeholder">📷</div>`
         : '<div class="img-placeholder" style="display:flex">📷</div>';
 
