@@ -6,7 +6,7 @@
     <title>Catálogo Digital - Celulink</title>
     <meta name="description" content="Catálogo digital de accesorios Celulink. Bocinas, cargadores, audífonos, memorias y más. Precios actualizados en tiempo real.">
     <meta property="og:title" content="Catálogo Digital - Celulink">
-    <meta property="og:description" content="Catálogo de accesorios con precios actualizados. Descarga como PDF o navega en línea.">
+    <meta property="og:description" content="Catálogo digital de accesorios con precios actualizados. Navega en línea o descarga el catálogo navideño.">
     <meta property="og:image" content="https://celulink.mx/assets/celulink-logo.png">
     <meta property="og:image:width" content="1024">
     <meta property="og:image:height" content="1024">
@@ -14,7 +14,6 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js" defer></script>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -102,14 +101,14 @@
         }
         .btn-pdf-premium:hover { background: #0d2f56; border-color: rgba(255,255,255,0.35); }
 
-        .btn-print {
+        .btn-pdf-navidad {
             display: flex;
             align-items: center;
             gap: 8px;
             padding: 10px 20px;
-            background: rgba(255,255,255,0.12);
+            background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
             color: #fff;
-            border: 1px solid rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.25);
             border-radius: 10px;
             font-size: 14px;
             font-weight: 600;
@@ -117,8 +116,9 @@
             font-family: 'Poppins', sans-serif;
             transition: all 0.2s;
             white-space: nowrap;
+            text-decoration: none;
         }
-        .btn-print:hover { background: rgba(255,255,255,0.2); }
+        .btn-pdf-navidad:hover { background: linear-gradient(135deg, #991b1b 0%, #b91c1c 100%); border-color: rgba(255,255,255,0.4); }
 
         /* ===== FILTER BAR ===== */
         .filter-bar {
@@ -191,37 +191,6 @@
             opacity: 0.7;
             font-size: 11px;
             margin-left: 2px;
-        }
-
-        /* ===== PRINT HEADER ===== */
-        .print-header {
-            display: none;
-            padding: 20px 32px 16px;
-            border-bottom: 3px solid #0B2545;
-            margin-bottom: 8px;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .print-logo { height: 48px; width: auto; }
-        .print-title-block { text-align: right; }
-        .print-cat-name {
-            font-size: 22px;
-            font-weight: 800;
-            color: #0B2545;
-            text-transform: uppercase;
-        }
-        .print-date { font-size: 11px; color: #64748b; margin-top: 2px; }
-        .print-footer-bar {
-            display: none;
-            background: #0B2545;
-            color: rgba(255,255,255,0.7);
-            text-align: center;
-            padding: 8px;
-            font-size: 10px;
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
         }
 
         /* ===== CONTENT ===== */
@@ -511,8 +480,8 @@
             .product-count-badge { font-size: 11px; padding: 5px 10px; }
             .btn-pdf-premium { padding: 8px 14px; font-size: 12px; gap: 4px; }
             .btn-pdf-premium svg { width: 14px; height: 14px; }
-            .btn-print { padding: 8px 14px; font-size: 12px; gap: 4px; }
-            .btn-print svg { width: 14px; height: 14px; }
+            .btn-pdf-navidad { padding: 8px 14px; font-size: 12px; gap: 4px; }
+            .btn-pdf-navidad svg { width: 14px; height: 14px; }
             .filter-bar { padding: 10px 12px; }
             .pill { padding: 5px 12px; font-size: 11px; }
             .content { padding: 16px 10px 60px; }
@@ -533,47 +502,12 @@
             .footer { padding: 24px 16px; }
         }
 
-        @keyframes spin { to { transform: rotate(360deg); } }
-        .spin { animation: spin 1s linear infinite; }
 
-        /* ===== PRINT ===== */
-        @media print {
-            body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .header, .filter-bar, .footer { display: none !important; }
-            .content { padding: 0; max-width: 100%; }
-            .print-header { display: flex !important; page-break-after: avoid; }
-            .print-footer-bar { display: block !important; }
-            .product-grid {
-                grid-template-columns: repeat(4, 1fr);
-                gap: 8px;
-            }
-            .product-card {
-                break-inside: avoid;
-                box-shadow: none;
-                border: 1px solid #e2e8f0;
-                border-radius: 8px;
-            }
-            .product-card:hover { transform: none; box-shadow: none; }
-            .cat-section { break-before: page; }
-            .cat-section:first-child { break-before: auto; }
-            .cat-section-header { break-after: avoid; border-radius: 8px; }
-            .btn-copy { display: none; }
-            @page { size: letter landscape; margin: 12mm 10mm 20mm; }
-        }
     </style>
 </head>
 <body>
 
-    <main id="pdfContent">
-    <!-- PRINT HEADER -->
-    <div class="print-header" id="printHeader">
-        <img src="/assets/celulink-logo.png" class="print-logo" alt="Celulink">
-        <div class="print-title-block">
-            <div class="print-cat-name" id="printCatName">Catálogo de Accesorios</div>
-            <div class="print-date" id="printDate"></div>
-        </div>
-    </div>
-
+    <main>
     <!-- HEADER -->
     <header class="header">
         <div class="header-left">
@@ -591,14 +525,14 @@
                 <span class="dot"></span>
                 <span id="productCountText">Cargando...</span>
             </span>
-            <a href="/catalogos/digital/Celulink-Catalogo-Accesorios-Diciembre-2026.pdf" download class="btn-pdf-premium">
+            <a href="/catalogos/digital/CeluLink-Catalogo-Navidad-2026-Premium.pdf" download class="btn-pdf-premium">
                 <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                PDF Premium
+                Navidad Premium
             </a>
-            <button class="btn-print" id="btnDownloadPDF" onclick="downloadPDF(this)">
+            <a href="/catalogos/digital/CeluLink-Catalogo-Navidad-2026.pdf" download class="btn-pdf-navidad">
                 <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                Descargar PDF
-            </button>
+                Navidad Festivo
+            </a>
         </div>
     </header>
 
@@ -652,7 +586,6 @@
         </div>
     </footer>
 
-    <div class="print-footer-bar">celulink.mx &middot; Distribuidora de accesorios y tecnología &middot; Precios sujetos a cambio sin previo aviso</div>
     </main>
 
 <script>
@@ -673,7 +606,6 @@ const CAT_ICONS = {
 const DEFAULT_ICON = '📦';
 
 const params = new URLSearchParams(location.search);
-const autoPrint = params.get('print') === '1';
 
 function copyCode(btn, code) {
     function showCopied() {
@@ -702,49 +634,6 @@ function copyCode(btn, code) {
         document.body.removeChild(ta);
         showCopied();
     }
-}
-
-async function downloadPDF(btn) {
-    if (btn.disabled) return;
-    const origText = btn.innerHTML;
-    btn.disabled = true;
-    btn.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="spin"><circle cx="12" cy="12" r="10" stroke-dasharray="31.4 31.4"/></svg> Generando…';
-
-    // Wait for all images to load
-    const imgs = document.querySelectorAll('#catalogContainer img.product-img');
-    imgs.forEach(img => img.loading = 'eager');
-    await Promise.all(Array.from(imgs).map(img =>
-        img.complete ? Promise.resolve() : new Promise(r => { img.onload = r; img.onerror = r; })
-    ));
-
-    const catLabel = activeFilter === 'ALL' ? 'Catalogo-Completo' : activeFilter.replace(/\s+/g, '-');
-    const dateStr = new Date().toLocaleDateString('es-MX', { day:'2-digit', month:'2-digit', year:'numeric' }).replace(/\//g, '-');
-
-    const element = document.getElementById('catalogContainer');
-    const header = document.getElementById('printHeader');
-    const footer = document.querySelector('.print-footer-bar');
-    header.style.display = 'flex';
-    if (footer) footer.style.display = 'block';
-
-    try {
-        await html2pdf().set({
-            margin: [8, 8, 12, 8],
-            filename: `Celulink-${catLabel}-${dateStr}.pdf`,
-            image: { type: 'jpeg', quality: 0.92 },
-            html2canvas: { scale: 2, useCORS: true, allowTaint: true, logging: false },
-            jsPDF: { unit: 'mm', format: 'letter', orientation: 'portrait' },
-            pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
-        }).from(document.getElementById('pdfContent')).save();
-    } catch (e) {
-        console.error('PDF error:', e);
-        // Fallback to print dialog
-        window.print();
-    }
-
-    header.style.display = '';
-    if (footer) footer.style.display = '';
-    btn.disabled = false;
-    btn.innerHTML = origText;
 }
 
 function stripAccents(s) {
@@ -871,10 +760,6 @@ function renderProducts() {
         p.classList.toggle('active', cat === activeFilter || stripAccents(cat) === filterNorm);
     });
 
-    // Update print title
-    const label = isAll ? 'Catálogo de Accesorios' : activeFilter;
-    document.getElementById('printCatName').textContent = label;
-
     if (isAll) {
         // Grouped by category
         const sections = categoryOrder.map(c => {
@@ -914,14 +799,6 @@ function renderProducts() {
         }
     }
 
-    // Auto-download PDF via hash or ?print=1
-    if ((autoPrint || location.hash === '#pdf') && !window._pdfTriggered) {
-        window._pdfTriggered = true;
-        setTimeout(() => {
-            const btn = document.getElementById('btnDownloadPDF');
-            if (btn) downloadPDF(btn);
-        }, 1500);
-    }
 }
 
 function setFilter(cat) {
@@ -963,10 +840,6 @@ async function loadCatalog() {
             return s > 0;
         }).length;
         document.getElementById('productCountText').textContent = `${disp} productos disponibles`;
-
-        // Print date
-        const dateStr = new Date().toLocaleDateString('es-MX', { year:'numeric', month:'long', day:'numeric' });
-        document.getElementById('printDate').textContent = `Generado el ${dateStr}`;
 
         // Build filter pills
         const pillsContainer = document.getElementById('filterPills');
