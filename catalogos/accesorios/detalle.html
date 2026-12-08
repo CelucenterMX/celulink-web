@@ -1089,7 +1089,38 @@
         const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyIMh3orFnX-huWtsWPYX3Olb-QGNg8U70SsFWrpHRhqCTTCl5sv-b0Ly7g7YJlYFzCYw/exec';
         const TOKEN = 'CELUCENTER_SECURE_2025';
         const PHOTO_BASE_URL = 'https://raw.githubusercontent.com/piztian/Accesorios-Celucenter/main/fotos/';
+        const GITHUB_FALLBACK = 'https://celulink.mx/assets/accesorios/';
+        const IMG_EXTENSIONS = ['.jpg', '.png', '.webp', '.jpeg'];
+        const IMG_BASES = [PHOTO_BASE_URL, GITHUB_FALLBACK];
         const WHATSAPP_PEDIDO_NUMERO = '5213413300001';
+
+        function tryNextImage(img) {
+            if (!img.dataset.attempts) img.dataset.attempts = '0';
+            var attempt = parseInt(img.dataset.attempts);
+            var codigo = img.dataset.codigo || '';
+            var archivo = img.dataset.archivo || '';
+            var urls = [];
+            if (archivo) {
+                IMG_BASES.forEach(function(base) { urls.push(base + archivo); });
+            }
+            if (codigo) {
+                IMG_EXTENSIONS.forEach(function(ext) {
+                    IMG_BASES.forEach(function(base) { urls.push(base + codigo + ext); });
+                });
+                IMG_EXTENSIONS.forEach(function(ext) {
+                    IMG_BASES.forEach(function(base) { urls.push(base + encodeURIComponent(codigo) + ext); });
+                });
+            }
+            urls = urls.filter(function(u, i) { return urls.indexOf(u) === i; });
+            attempt++;
+            img.dataset.attempts = String(attempt);
+            if (attempt < urls.length) {
+                img.src = urls[attempt];
+            } else {
+                img.style.display = 'none';
+                if (img.nextElementSibling) img.nextElementSibling.style.display = 'flex';
+            }
+        }
         // Umbrales consistentes con catalogos/accesorios/index.html
         // Escalera por piezas
         const PIEZAS_2X = 4;       // 4-7 pzas → Lista 2X
@@ -1203,7 +1234,7 @@
                 if (codigo && nombre) {
                     // Quitar letra de color antes de .png (GAR142N.png → GAR142.png), solo si va precedida de numero
                     const archivoFoto = archivo ? archivo.replace(/([0-9])[A-Z](\.png)$/i, '$1$2') : '';
-                    const imagenUrl = archivoFoto ? `${PHOTO_BASE_URL}${archivoFoto}` : null;
+                    const imagenUrl = archivoFoto ? `${PHOTO_BASE_URL}${archivoFoto}` : (codigo ? `${PHOTO_BASE_URL}${codigo}.jpg` : null);
 
                     processed.push({
                         codigo, nombre, categoria,
@@ -1646,8 +1677,8 @@
             // Slide principal
             let slidesHtml = `
                 <div class="carousel-slide active" data-idx="0">
-                    <img src="${escapeHtml(product.imagenUrl)}" alt="${escapeHtml(product.nombre)}" class="detail-image"
-                         onerror="this.closest('.carousel-slide').remove(); carouselReindex();">
+                    <img src="${escapeHtml(product.imagenUrl)}" data-codigo="${escapeHtml(product.codigo)}" data-archivo="${escapeHtml(product.archivo)}" alt="${escapeHtml(product.nombre)}" class="detail-image"
+                         onerror="tryNextImage(this)">
                 </div>`;
 
             // Slides secundarios (se auto-eliminan si la imagen no existe)
