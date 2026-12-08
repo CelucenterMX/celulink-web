@@ -1768,16 +1768,14 @@
             // Build pricing HTML
             let pricingHtml = '';
             if (!userSession) {
-                // Cotización pública: el precio de compra es el de la lista activa del carrito
-                // (2X si total < $3k, F si ≥ $3k, G si ≥ $6k, M si ≥ $9k)
-                // precioPublico solo se muestra como referencia tachada
-                const listaActiva = getProductLista(product.codigo);
-                const buyFmt = fmt(getUnitPriceForList(product, listaActiva));
-                const pubFmt = fmt(product.precioPublico);
-                if (buyFmt) {
-                    pricingHtml = buildEscaleraHtml(product);
-                } else if (pubFmt) {
-                    pricingHtml = `<div class="detail-price-tag"><span class="detail-price-label">Precio público</span><span class="detail-price-value">${pubFmt}</span></div>`;
+                // Público: Precio Público + 5+ pzas (Diamante)
+                const pubNum = parsePrice(product.precioPublico) || 0;
+                const diamNum = parsePrice(product.listaM) || 0;
+                const pubFmt = pubNum ? formatMXN(pubNum) : null;
+                const diamFmt = diamNum ? formatMXN(diamNum) : null;
+                if (pubFmt) {
+                    const diamLine = (diamFmt && diamNum < pubNum) ? `<div style="font-size:14px;color:#64748b;margin-top:6px;">5+ pzas: <strong style="color:#00A5D4;font-weight:700;">${diamFmt}</strong></div>` : '';
+                    pricingHtml = `<div class="detail-price-tag"><span class="detail-price-label" style="font-size:11px;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:0.8px;">PRECIO PÚBLICO</span><span class="detail-price-value" style="font-size:2rem;font-weight:900;color:#0B2545;">${pubFmt}</span>${diamLine}</div>`;
                 } else {
                     pricingHtml = '<div class="detail-price-register">Cotiza por WhatsApp al <a href="https://wa.me/523413300001" target="_blank" rel="noopener">+52 341 330 0001</a></div>';
                 }
