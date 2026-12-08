@@ -734,8 +734,9 @@ function buildProductCard(p) {
     const stock = typeof p.existencias === 'number' ? p.existencias : parseInt(p.existencias) || 0;
     const isAgotado = stock <= 0;
     const isNuevo = p.nuevo === true;
-    const imgSrc = p.archivo ? (PHOTO_BASE_URL + p.archivo) : '';
-    const imgFallback = p.archivo ? (GITHUB_FALLBACK + p.archivo) : '';
+    const archivo = p.archivo || (p.codigo ? p.codigo + '.jpg' : '');
+    const imgSrc = archivo ? (PHOTO_BASE_URL + archivo) : '';
+    const imgFallback = archivo ? (GITHUB_FALLBACK + archivo) : '';
     const pubFmt = formatMXN(p.precioPublico);
     const diamFmt = formatMXN(p.listaM);
     const code = p.codigo || '';
