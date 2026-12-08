@@ -84,43 +84,6 @@
             flex-shrink: 0;
         }
 
-        .session-info {
-            color: #999;
-            font-size: 12px;
-            white-space: nowrap;
-        }
-
-        .cart-icon-btn {
-            position: relative;
-            background: transparent;
-            border: 1.5px solid #E0E0E0;
-            border-radius: 50%;
-            width: 42px; height: 42px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        .cart-icon-btn:hover { background: #F5F5F5; border-color: var(--celucenter-blue); }
-        .cart-icon-btn svg { width: 20px; height: 20px; stroke: #666; fill: none; stroke-width: 2; }
-
-        .cart-icon-badge {
-            position: absolute;
-            top: -4px; right: -4px;
-            background: var(--celucenter-accent);
-            color: white;
-            font-size: 0.65rem;
-            font-weight: 700;
-            min-width: 18px;
-            height: 18px;
-            border-radius: 9px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0 4px;
-        }
-
         /* ===== CONTAINER ===== */
         .container {
             max-width: 900px;
@@ -982,24 +945,7 @@
     </style>
 </head>
 <body>
-    <!-- Header HERMES oculto (referencias JS preservadas para no romper cartIconBtn/sessionInfo) -->
-    <header class="header clk-hide" style="display:none">
-        <div class="header-left">
-            <a href="index.html" class="logo">
-                <img src="celucenter_logo.png" alt="CeluCenter">
-            </a>
-            <a href="index.html" class="btn-back">← Catalogo</a>
-        </div>
-        <div class="header-right">
-            <span class="session-info" id="sessionInfo"></span>
-            <button class="cart-icon-btn" id="cartIconBtn" onclick="openCart()">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-                <span class="cart-icon-badge" id="cartIconBadge" style="display:none">0</span>
-            </button>
-        </div>
-    </header>
-
-    <!-- Header PREMIUM (visible) -->
+    <!-- Header PREMIUM -->
     <header class="clk-nav">
       <div class="clk-nav-inner">
         <a class="clk-brand" href="../../">
@@ -1123,9 +1069,7 @@
         }
         // Umbrales consistentes con catalogos/accesorios/index.html
         // Escalera por piezas
-        const PIEZAS_2X = 4;       // 4-7 pzas → Lista 2X
-        const PIEZAS_F  = 8;       // 8-15 pzas → Mayoreo (Lista F)
-        const PIEZAS_M  = 16;      // 16+ pzas → VIP+ (Lista M)
+        const PIEZAS_DIAMANTE = 5;  // 5+ pzas → precio Diamante (listaM)
         const UMBRAL_ENVIO = 10000; // desde $10,000 → envío incluido
 
         const ALMACEN_COLORS = [
@@ -1139,33 +1083,7 @@
 
         let allProducts = [];
         let almacenColorMap = {};
-        let userSession = null;
         let cart = {};
-
-        // ============================================================
-        // SESSION (shared with index.html via localStorage)
-        // ============================================================
-        function loadSession() {
-            try {
-                const saved = localStorage.getItem('celucenter_session');
-                if (saved) {
-                    userSession = JSON.parse(saved);
-                    refreshSessionUI();
-                }
-            } catch (e) {
-                localStorage.removeItem('celucenter_session');
-            }
-        }
-
-        function refreshSessionUI() {
-            const info = document.getElementById('sessionInfo');
-            if (userSession) {
-                const listaText = userSession.lista ? `Lista: ${userSession.lista}` : 'Pendiente';
-                info.textContent = `${userSession.phone} · ${listaText}`;
-            } else {
-                info.textContent = '';
-            }
-        }
 
         // ============================================================
         // HELPERS
@@ -1278,7 +1196,7 @@
                 else delete cart[cod];
             });
             refreshCartBar();
-            refreshCartIcon();
+
         }
 
         function saveCart() {
@@ -1302,69 +1220,19 @@
             }
             saveCart();
             refreshCartBar();
-            refreshCartIcon();
+
             refreshDetailCartUI(codigo);
             refreshEscaleraActive();
             if (document.getElementById('cartModal').classList.contains('active')) renderCart();
         }
 
-        function buildEscaleraHtml(product) {
-            // Público: no mostrar escalera, ya se muestra Precio Público + 5+ pzas en pricingHtml
-            if (!userSession) return '';
+        // No-op: escalera ya no se usa (todo público con 2 niveles)
+        function refreshEscaleraActive() {}
 
-            const listaActiva = getProductLista(product.codigo);
-            const pub = parsePrice(product.precioPublico);
-            const codigo = product.codigo;
-            const tiers = [
-                { key: 'pub', lista: null, label: 'Normal',   range: '1-3 pzas',  minPiezas: 1  },
-                { key: '2X',  lista: '2X', label: 'Plus',     range: '4-7 pzas',  minPiezas: 4  },
-                { key: 'F',   lista: 'F',  label: 'Pro',      range: '8-15 pzas', minPiezas: 8  },
-                { key: 'M',   lista: 'M',  label: 'Diamante', range: '16+ pzas',  minPiezas: 16 },
-            ];
-
-            // Precio en grande: el tier activo
-            const activeTier = tiers.find(t => t.key === listaActiva) || tiers[0];
-            const activePrice = activeTier.key === 'pub' ? pub : getUnitPriceForList(product, activeTier.lista);
-            const activeSav = (pub && activePrice && activePrice < pub) ? Math.round((1 - activePrice / pub) * 100) : 0;
-            const activeSavBadge = activeSav > 0 ? `<span class="list-badge">Ahorras ${activeSav}%</span>` : '';
-            const activePubHtml = (pub && activePrice && activePrice < pub) ? `<span class="detail-price-public">P. Público ${fmt(pub)}</span>` : '';
-            const bigPriceHtml = `<div class="detail-price-tag" id="detailActivePriceDisplay">
-                <span class="detail-price-label">${activeTier.label} <span class="detail-price-range">${activeTier.range}</span></span>
-                <span class="detail-price-value">${fmt(activePrice)}${activeSavBadge}</span>
-                ${activePubHtml}
-            </div>`;
-
-            const itemCount = cart[codigo] ? cart[codigo].qty : 0;
-            const nextTier = getNextTierHint(itemCount);
-            const hintText = nextTier ? `Llevas <strong>${itemCount} pieza${itemCount !== 1 ? 's' : ''}</strong> · Agrega ${nextTier.faltan} más para <strong>${nextTier.nombre}</strong>` : `Llevas <strong>${itemCount} pieza${itemCount !== 1 ? 's' : ''}</strong> · ¡Mejor precio desbloqueado!`;
-            return `${bigPriceHtml}<div class="detail-escalera-hint">${hintText}</div>`;
-        }
-
-        function getNextTierHint(itemCount) {
-            if (itemCount < PIEZAS_2X) return { faltan: PIEZAS_2X - itemCount, nombre: 'precio Plus (4-7 pzas)' };
-            if (itemCount < PIEZAS_F)  return { faltan: PIEZAS_F - itemCount, nombre: 'precio Pro (8-15 pzas)' };
-            if (itemCount < PIEZAS_M)  return { faltan: PIEZAS_M - itemCount, nombre: 'precio Diamante (16+)' };
-            return null;
-        }
-
-        function refreshEscaleraActive() {
-            const code = getProductCodeFromHash();
-            if (!code) return;
-            const product = allProducts.find(p => p.codigo === code);
-            if (!product) return;
-            const pricingEl = document.getElementById('detailPricingSection');
-            if (pricingEl) {
-                pricingEl.innerHTML = buildEscaleraHtml(product);
-            }
-        }
-
-        // Precio por cantidad de ESE producto en el carrito (no total global)
+        // Lista activa: 5+ pzas → Diamante (listaM), menos → Precio Público
         function getProductLista(codigo) {
             const qty = cart[codigo] ? cart[codigo].qty : 0;
-            if (qty < PIEZAS_2X) return 'pub';
-            if (qty < PIEZAS_F)  return '2X';
-            if (qty < PIEZAS_M)  return 'F';
-            return 'M';
+            return qty >= PIEZAS_DIAMANTE ? 'M' : 'pub';
         }
 
         function getProductPriceForCart(product, codigo) {
@@ -1393,7 +1261,7 @@
             }
             saveCart();
             refreshCartBar();
-            refreshCartIcon();
+
             refreshDetailCartUI(codigo);
             refreshEscaleraActive();
             if (document.getElementById('cartModal').classList.contains('active')) renderCart();
@@ -1403,7 +1271,7 @@
             delete cart[codigo];
             saveCart();
             refreshCartBar();
-            refreshCartIcon();
+
             refreshDetailCartUI(codigo);
             refreshEscaleraActive();
             renderCart();
@@ -1416,7 +1284,7 @@
             cart[codigo].qty = qty;
             saveCart();
             refreshCartBar();
-            refreshCartIcon();
+
             refreshDetailCartUI(codigo);
             refreshEscaleraActive();
             renderCart();
@@ -1428,7 +1296,7 @@
             cart = {};
             saveCart();
             refreshCartBar();
-            refreshCartIcon();
+
             const code = getProductCodeFromHash();
             if (code) refreshDetailCartUI(code);
             renderCart();
@@ -1449,16 +1317,6 @@
             document.getElementById('cartBarTotal').textContent = formatMXN(getCartTotal());
         }
 
-        function refreshCartIcon() {
-            const badge = document.getElementById('cartIconBadge');
-            const count = getCartItemCount();
-            if (count > 0) {
-                badge.style.display = 'flex';
-                badge.textContent = count;
-            } else {
-                badge.style.display = 'none';
-            }
-        }
 
         function openCart() {
             renderCart();
@@ -1497,10 +1355,8 @@
                 const lista = getProductLista(p.codigo);
                 const pub = parsePrice(p.precioPublico) || 0;
                 const sav = (pub && unitPrice < pub) ? Math.round((1 - unitPrice / pub) * 100) : 0;
-                const tierLabel = lista === 'pub' ? 'Normal · precio público'
-                                : lista === '2X'  ? 'Plus · 4-7 pzas' + (sav > 0 ? ` · -${sav}%` : '')
-                                : lista === 'F'   ? 'Pro · 8-15 pzas' + (sav > 0 ? ` · -${sav}%` : '')
-                                :                   'Diamante · 16+ pzas' + (sav > 0 ? ` · -${sav}%` : '');
+                const tierLabel = lista === 'pub' ? 'Precio público'
+                                :                   '5+ pzas · Diamante' + (sav > 0 ? ` · -${sav}%` : '');
                 const imgHtml = p.imagenUrl
                     ? `<img src="${escapeHtml(p.imagenUrl)}" alt="${escapeHtml(p.nombre)}" class="cart-item-img" onerror="this.outerHTML='<div class=\\'cart-item-placeholder\\'>📦</div>'">`
                     : `<div class="cart-item-placeholder">📦</div>`;
@@ -1533,7 +1389,7 @@
             hint.style.display = 'none';
         }
 
-        async function savePedidoToSheet(items, lista) {
+        async function savePedidoToSheet(items) {
             try {
                 await fetch(APPS_SCRIPT_URL, {
                     method: 'POST',
@@ -1541,11 +1397,11 @@
                     body: JSON.stringify({
                         token: TOKEN,
                         action: 'save_pedido',
-                        cliente: userSession ? (userSession.name || 'Registrado') : 'Anonimo',
-                        telefono: userSession ? userSession.phone : '',
-                        email: userSession ? userSession.email : '',
+                        cliente: 'Web',
+                        telefono: '',
+                        email: '',
                         items: items.map(it => ({ codigo: it.product.codigo, qty: it.qty })),
-                        notas: 'Desde detalle web (lista ' + lista + ')'
+                        notas: 'Desde detalle web público'
                     })
                 });
             } catch (e) { console.error('No se pudo guardar el pedido:', e); }
@@ -1573,15 +1429,9 @@
             msg += '📋 Precios por volumen (por producto)\n';
             msg += '📦 ' + getCartItemCount() + ' pieza(s)\n';
 
-            if (userSession) {
-                msg += '\n👤 *Mis datos:*\n';
-                msg += 'Tel: ' + userSession.phone + '\n';
-                if (userSession.email) msg += 'Email: ' + userSession.email + '\n';
-            } else {
-                msg += '\n_(Pedido desde catálogo web — aún no registrado)_';
-            }
+            msg += '\n_(Pedido desde catálogo web)_';
 
-            await savePedidoToSheet(items, 'mixto');
+            await savePedidoToSheet(items);
 
             const url = 'https://wa.me/' + WHATSAPP_PEDIDO_NUMERO + '?text=' + encodeURIComponent(msg);
             window.open(url, '_blank');
@@ -1618,30 +1468,23 @@
             const product = allProducts.find(p => p.codigo === codigo);
             if (!product) return;
 
-            // Público: solo botón WhatsApp, sin tier buttons ni carrito
-            if (!userSession) {
-                const whatsMsg = encodeURIComponent(`Hola, me interesa el producto ${product.codigo} - ${product.nombre}`);
-                container.innerHTML = `<a href="https://wa.me/523413300001?text=${whatsMsg}" target="_blank" rel="noopener" class="btn-add-cart" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:#25D366;margin-top:12px;">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.387 0-4.636-.838-6.413-2.264l-.448-.362-2.645.887.887-2.645-.362-.448A9.953 9.953 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
-                    Pedir por WhatsApp
-                </a>`;
-                return;
-            }
-
             if (product.existencias <= 0) {
-                container.innerHTML = `<button class="btn-add-cart" disabled style="background:#BDBDBD;cursor:not-allowed;opacity:0.7;">Sin existencias</button>`;
+                const whatsMsg = encodeURIComponent(`Hola, me interesa el producto ${product.codigo} - ${product.nombre} (agotado)`);
+                container.innerHTML = `<button class="btn-add-cart" disabled style="background:#BDBDBD;cursor:not-allowed;opacity:0.7;">Sin existencias</button>
+                    <a href="https://wa.me/523413300001?text=${whatsMsg}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:#25D366;text-decoration:none;font-weight:600;">Consultar disponibilidad por WhatsApp →</a>`;
                 return;
             }
 
             const pub = parsePrice(product.precioPublico) || 0;
+            const diam = getUnitPriceForList(product, 'M');
             const item = cart[codigo];
             const listaActiva = getProductLista(codigo);
             const tiers = [
-                { key: 'pub', label: 'Normal',   range: '1-3 pzas',  minQty: 1,  price: pub },
-                { key: '2X',  label: 'Plus',     range: '4-7 pzas',  minQty: 4,  price: getUnitPriceForList(product, '2X') },
-                { key: 'F',   label: 'Pro',      range: '8-15 pzas', minQty: 8,  price: getUnitPriceForList(product, 'F') },
-                { key: 'M',   label: 'Diamante', range: '16+ pzas',  minQty: 16, price: getUnitPriceForList(product, 'M') },
+                { key: 'pub', label: '1-4 pzas', range: 'Precio Público', minQty: 1, price: pub },
             ];
+            if (diam && diam < pub) {
+                tiers.push({ key: 'M', label: '5+ pzas', range: 'Precio Diamante', minQty: 5, price: diam });
+            }
 
             const tiersHtml = tiers.map(t => {
                 if (!t.price) return '';
@@ -1663,7 +1506,10 @@
                 <button class="detail-qty-remove" onclick="cartRemove('${escapeHtml(codigo)}')">Quitar del carrito</button>
             ` : '';
 
-            container.innerHTML = `<div class="detail-tier-btns">${tiersHtml}</div>${controlsHtml}`;
+            const whatsMsg = encodeURIComponent(`Hola, me interesa el producto ${product.codigo} - ${product.nombre}`);
+            const whatsBtn = `<a href="https://wa.me/523413300001?text=${whatsMsg}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;color:#25D366;text-decoration:none;font-weight:600;">💬 Preguntar por WhatsApp</a>`;
+
+            container.innerHTML = `<div class="detail-tier-btns">${tiersHtml}</div>${controlsHtml}${whatsBtn}`;
         }
 
         // ============================================================
@@ -1809,72 +1655,17 @@
             const color = getAlmacenColor(product.almacen);
             const content = document.getElementById('mainContent');
 
-            // Build pricing HTML
+            // Build pricing HTML — siempre público
             let pricingHtml = '';
-            if (!userSession) {
-                // Público: Precio Público + 5+ pzas (Diamante)
-                const pubNum = parsePrice(product.precioPublico) || 0;
-                const diamNum = parsePrice(product.listaM) || 0;
-                const pubFmt = pubNum ? formatMXN(pubNum) : null;
-                const diamFmt = diamNum ? formatMXN(diamNum) : null;
-                if (pubFmt) {
-                    const diamLine = (diamFmt && diamNum < pubNum) ? `<div style="font-size:14px;color:#64748b;margin-top:6px;">5+ pzas: <strong style="color:#00A5D4;font-weight:700;">${diamFmt}</strong></div>` : '';
-                    pricingHtml = `<div class="detail-price-tag"><span class="detail-price-label" style="font-size:11px;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:0.8px;">PRECIO PÚBLICO</span><span class="detail-price-value" style="font-size:2rem;font-weight:900;color:#0B2545;">${pubFmt}</span>${diamLine}</div>`;
-                } else {
-                    pricingHtml = '<div class="detail-price-register">Cotiza por WhatsApp al <a href="https://wa.me/523413300001" target="_blank" rel="noopener">+52 341 330 0001</a></div>';
-                }
-            } else if (!userSession.lista) {
-                pricingHtml = '<div class="detail-price-pending">Pendiente de aprobacion de precios</div>';
+            const pubNum = parsePrice(product.precioPublico) || 0;
+            const diamNum = parsePrice(product.listaM) || 0;
+            const pubFmt = pubNum ? formatMXN(pubNum) : null;
+            const diamFmt = diamNum ? formatMXN(diamNum) : null;
+            if (pubFmt) {
+                const diamLine = (diamFmt && diamNum < pubNum) ? `<div style="font-size:14px;color:#64748b;margin-top:6px;">5+ pzas: <strong style="color:#00A5D4;font-weight:700;">${diamFmt}</strong></div>` : '';
+                pricingHtml = `<div class="detail-price-tag"><span class="detail-price-label" style="font-size:11px;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:0.8px;">PRECIO PÚBLICO</span><span class="detail-price-value" style="font-size:2rem;font-weight:900;color:#0B2545;">${pubFmt}</span>${diamLine}</div>`;
             } else {
-                const lista = userSession.lista.toUpperCase();
-
-                const pubFmt = fmt(product.precioPublico);
-
-                if (lista === 'TODAS') {
-                    const allLists = [
-                        { name: 'Diamante', value: fmt(product.listaM) },
-                        { name: 'Mayoreo G', value: fmt(product.listaG) },
-                        { name: 'Pro',      value: fmt(product.listaF) },
-                        { name: 'Plus',     value: fmt(product.lista2x) },
-                    ].filter(l => l.value);
-
-                    if (allLists.length) {
-                        const pubNum = parsePrice(product.precioPublico);
-                    const rowsHtml = allLists.map(l => {
-                            const lNum = parsePrice(l.value);
-                            const sav = (pubNum && lNum && lNum < pubNum) ? Math.round((1 - lNum / pubNum) * 100) : 0;
-                            const badge = sav > 0 ? `<span class="list-badge">Ahorras ${sav}%</span>` : '';
-                            return `<div class="list-row"><span class="list-name">${l.name}</span><span class="list-price">${l.value}${badge}</span></div>`;
-                        }).join('');
-                        const publicRow = pubFmt ? `<div class="list-row public-row"><span class="list-name">Publico</span><span class="list-price">${pubFmt}</span></div>` : '';
-                        pricingHtml = `<div class="detail-all-lists">${rowsHtml}${publicRow}</div>`;
-                    } else {
-                        pricingHtml = '<div class="detail-price-pending">Sin precio asignado</div>';
-                    }
-                } else {
-                    let price = '', listName = '';
-                    if (lista === 'M') { price = product.listaM; listName = 'Diamante'; }
-                    else if (lista === 'G') { price = product.listaG; listName = 'Mayoreo G'; }
-                    else if (lista === 'F') { price = product.listaF; listName = 'Pro'; }
-                    else if (lista === '2X') { price = product.lista2x; listName = 'Plus'; }
-
-                    const formatted = fmt(price);
-                    if (formatted) {
-                        const lNum = parsePrice(price);
-                        const pubNum = parsePrice(product.precioPublico);
-                        const sav = (pubNum && lNum && lNum < pubNum) ? Math.round((1 - lNum / pubNum) * 100) : 0;
-                        const savBadge = sav > 0 ? `<span class="list-badge" style="font-size:0.8rem;padding:2px 8px;">Ahorras ${sav}%</span>` : '';
-                        const publicHtml = pubFmt ? `<span class="detail-price-public">P. Publico ${pubFmt}</span>` : '';
-                        pricingHtml = `
-                            <div class="detail-price-tag">
-                                <span class="detail-price-label">${listName}</span>
-                                <span class="detail-price-value">${formatted}${savBadge}</span>
-                                ${publicHtml}
-                            </div>`;
-                    } else {
-                        pricingHtml = '<div class="detail-price-pending">Sin precio asignado</div>';
-                    }
-                }
+                pricingHtml = '<div class="detail-price-register">Cotiza por WhatsApp al <a href="https://wa.me/523413300001" target="_blank" rel="noopener">+52 341 330 0001</a></div>';
             }
 
             _carouselCurrent = 0;
@@ -1919,8 +1710,6 @@
         // INIT
         // ============================================================
         async function init() {
-            loadSession();
-
             const productCode = getProductCodeFromHash();
             if (!productCode) {
                 document.getElementById('mainContent').innerHTML = `
