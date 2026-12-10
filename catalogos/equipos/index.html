@@ -570,7 +570,7 @@
       </div>
     </div>
     <div class="clk-catalog-header-right">
-      <a class="clk-btn" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.3);" href="https://wa.me/523413300001?text=Hola%2C%20quiero%20precio%20especial%20de%20mayoreo%20en%20equipos" target="_blank" rel="noopener">💬 Precio especial</a>
+      <a class="clk-btn" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.3);" href="https://go.celulink.mx/web-eq-mayoreo" target="_blank" rel="noopener">💬 Precio especial</a>
     </div>
   </div>
 </section>
@@ -1062,7 +1062,7 @@ function renderCartModal() {
     document.getElementById('cartEnvioNote').style.display = 'none';
     const hint = document.getElementById('cartMayoreoHint');
     if (items.length) {
-        hint.innerHTML = '💡 ¿Eres distribuidor? <a href="https://wa.me/523413300001?text=Hola%2C%20quiero%20precio%20mayorista" target="_blank" style="color:inherit;font-weight:600;">Contáctanos para precio especial →</a>';
+        hint.innerHTML = '💡 ¿Eres distribuidor? <a href="https://go.celulink.mx/web-eq-carrito" target="_blank" style="color:inherit;font-weight:600;">Contáctanos para precio especial →</a>';
         hint.style.display = 'block';
     } else { hint.style.display = 'none'; }
 
@@ -1158,6 +1158,6 @@ function renderCard(p) {
 document.querySelector('#marcaButtons .filter-btn[data-marca=""]').onclick = () => { selectedMarca = ''; document.querySelectorAll('#marcaButtons .filter-btn').forEach(b => { if (!b.dataset.special) b.classList.toggle('active', b.dataset.marca === ''); }); applyFilters(); };
 document.getElementById('btnAgotados').onclick = toggleAgotados;
 </script>
-<a class="clk-wa" href="https://wa.me/523413300001" target="_blank" aria-label="WhatsApp">💬</a>
+<a class="clk-wa" href="https://go.celulink.mx/web-eq-flotante" target="_blank" aria-label="WhatsApp">💬</a>
 </body>
 </html>
