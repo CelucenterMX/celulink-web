@@ -107,14 +107,14 @@
   <p>Cada pieza publicitaria (un volante, un cartel, una publicación de Facebook) lleva un <strong>código corto</strong> y un <strong>código QR</strong>.</p>
   <p>Cuando alguien escanea el QR o abre el enlace, el sistema lo manda al WhatsApp de ventas con un mensaje ya escrito, y <strong>anota la visita</strong>. Así sabemos qué pieza está trayendo clientes y cuál no.</p>
   <div class="nota">
-    <strong>Ejemplo:</strong> el volante de Tamazula trae el QR del código <code>tam-v01</code>. Cada persona que lo escanea llega a WhatsApp diciendo “vi el volante de Tamazula” y el sistema cuenta una apertura para <code>tam-v01</code>.
+    <strong>Ejemplo:</strong> el volante de Zapotlan trae el QR del código <code>zap-v01</code>. Cada persona que lo escanea llega a WhatsApp diciendo “vi una promoción en Celucenter Zapotlan” y el sistema cuenta una apertura para <code>zap-v01</code>.
   </div>
 </section>
 
 <section id="s2">
   <h2>2. Cómo entrar</h2>
   <ol>
-    <li>Abre la dirección del panel en el navegador.</li>
+    <li>Abre el panel en el navegador: <a href="https://go.celulink.mx/admin"><strong>go.celulink.mx/admin</strong></a></li>
     <li>Arriba a la derecha aparece el campo <strong>Token de administración</strong>: escribe la clave y pulsa <strong>Entrar</strong>.</li>
     <li>La clave se queda guardada mientras no cierres la pestaña. Si algún día no te la acepta, recarga la página.</li>
   </ol>
@@ -140,14 +140,14 @@
   <table>
     <thead><tr><th>Campo</th><th>Qué poner</th><th>Ejemplo</th></tr></thead>
     <tbody>
-      <tr><td><strong>Código único</strong> *</td><td>El nombre corto del enlace. No se puede repetir nunca</td><td><code>tam-v01</code></td></tr>
-      <tr><td><strong>Nombre de la pieza</strong> *</td><td>Cómo la vas a reconocer tú</td><td>Volante impreso Tamazula</td></tr>
-      <tr><td><strong>Marca</strong> *</td><td>CeluCenter (retail) o CeluLink (mayorista)</td><td><span class="badge cl">CeluLink</span></td></tr>
-      <tr><td><strong>Campaña</strong></td><td>La campaña a la que pertenece</td><td>CeluLink Tamazula</td></tr>
-      <tr><td><strong>Sucursal</strong></td><td>De qué tienda es</td><td>Tamazula</td></tr>
+      <tr><td><strong>Código único</strong> *</td><td>El nombre corto del enlace. No se puede repetir nunca</td><td><code>zap-v01</code></td></tr>
+      <tr><td><strong>Nombre de la pieza</strong> *</td><td>Cómo la vas a reconocer tú</td><td>Volante retail Zapotlan</td></tr>
+      <tr><td><strong>Marca</strong> *</td><td>CeluCenter (retail) o CeluLink (mayorista)</td><td><span class="badge cc">CeluCenter</span></td></tr>
+      <tr><td><strong>Campaña</strong></td><td>La campaña a la que pertenece</td><td>Retail Celucenter</td></tr>
+      <tr><td><strong>Sucursal</strong></td><td>De qué tienda es</td><td>Zapotlan</td></tr>
       <tr><td><strong>Canal</strong></td><td>Por dónde se va a ver</td><td>Volante impreso</td></tr>
       <tr><td><strong>Teléfono WhatsApp</strong> *</td><td>A dónde va el cliente, con clave de país</td><td><code>523321012446</code></td></tr>
-      <tr><td><strong>Mensaje precargado</strong> *</td><td>Lo que el cliente va a ver ya escrito en su WhatsApp</td><td>Hola, vi el volante de Tamazula y quiero información. Ref. TAM-V01</td></tr>
+      <tr><td><strong>Mensaje precargado</strong> *</td><td>Lo que el cliente va a ver ya escrito en su WhatsApp</td><td>Hola, vi una promoción en Celucenter Zapotlan y necesito más información. Ref. ZAP-V01</td></tr>
     </tbody>
   </table>
   <p>Pulsa <strong>Crear enlace</strong>. Si todo salió bien, la pieza aparece en la lista.</p>
@@ -162,10 +162,10 @@
   </ul>
 
   <div class="tip">
-    <strong>Recomendación para nombrar códigos.</strong> Usa siempre el mismo orden, así es fácil identificar de dónde viene cada visita:<br>
-    <code>marca-sucursal-canal-número</code><br><br>
-    <code>cl-tam-v01</code> → CeluLink · Tamazula · volante · 01<br>
-    <code>cc-gdl-f02</code> → CeluCenter · Guadalajara · Facebook · 02
+    <strong>Convención que usamos.</strong> Para los volantes de retail el código es <code>sucursal-canal-número</code>, sin prefijo de marca:<br><br>
+    <code>zap-v01</code> → Zapotlan · volante · 01<br>
+    <code>ate-v01</code> → Atequiza · volante · 01<br><br>
+    Las 16 tiendas de retail siguen este patrón. Cuando necesites distinguir marca o canal, agrégalo al inicio: <code>cl-tam-f02</code> → CeluLink · Tamazula · Facebook · 02.
   </div>
 
   <div class="nota">
@@ -176,10 +176,10 @@
 
 <section id="s5">
   <h2>5. Descargar el QR</h2>
-  <p>En la pestaña <strong>Enlaces</strong>, busca la pieza y pulsa <strong>📷 QR</strong>. Se abre una ventana con el código y dos botones:</p>
+  <p>Cada pieza de la pestaña <strong>Enlaces</strong> ya trae su QR en miniatura. Para verlo en grande pulsa <strong>📷 QR</strong>: se abre una ventana con el código y dos botones:</p>
   <ul>
-    <li><strong>⬇ Descargar PNG</strong> — para imprimir o mandar por WhatsApp.</li>
-    <li><strong>⬇ Descargar SVG</strong> — para diseño (se puede agrandar sin que se pixele).</li>
+    <li><strong>⬇ Descargar QR</strong> — PNG, para imprimir o mandar por WhatsApp.</li>
+    <li><strong>⬇ SVG (vector)</strong> — para diseño, se puede agrandar sin que se pixele.</li>
   </ul>
   <div class="aviso">
     <strong>Verifica la dirección antes de mandar a imprimir.</strong> Debajo del QR aparece el enlace corto. Si el dominio está mal, el QR impreso va a llevar a una página que no existe y no hay forma de arreglarlo sin reimprimir.
@@ -188,7 +188,7 @@
 
 <section id="s6">
   <h2>6. Copiar el enlace corto</h2>
-  <p>Pulsa <strong>🔗 Copiar</strong> en la pieza y el enlace queda en el portapapeles. Sirve para mensajes o publicaciones donde no puedes poner un QR.</p>
+  <p>Pulsa <strong>📋</strong> en la pieza y el enlace queda en el portapapeles. Sirve para mensajes o publicaciones donde no puedes poner un QR.</p>
 </section>
 
 <section id="s7">
@@ -225,6 +225,7 @@
     </tbody>
   </table>
   <p>La tabla muestra una fila por pieza con su total de <strong>aperturas</strong>, y arriba a la derecha el <strong>total general</strong> del periodo.</p>
+  <p>Debajo puedes ver la <strong>evolución de aperturas</strong> de una pieza: elige el código en el selector y la gráfica muestra día por día, con los días sin visitas en cero. El botón <strong>⬇ Exportar CSV</strong> descarga la tabla para abrirla en Excel.</p>
 
   <h3>Cómo leer los números</h3>
   <ul>
@@ -233,7 +234,7 @@
     <li>Si una pieza dice 0 y ya está impresa, revisa que el QR se haya escaneado bien o que el enlace esté bien puesto.</li>
   </ul>
   <div class="aviso">
-    Ojo: en la lista de <strong>Enlaces</strong> no aparecen los números. Los clics solo se ven en el <strong>Reporte</strong>.
+    Ojo: el número de cada tarjeta en <strong>Enlaces</strong> es el total histórico de esa pieza. El <strong>Reporte</strong> es el que te deja filtrar por periodo, campaña o sucursal.
   </div>
 </section>
 
@@ -269,7 +270,7 @@
   <ol>
     <li><strong>Un código por pieza.</strong> No reutilices un código para otra pieza, aunque sea la misma promoción en otro lado: después no vas a poder distinguir de dónde venían las visitas.</li>
     <li><strong>Verifica el QR antes de imprimir.</strong> Mira la dirección que aparece debajo del QR y compruébala en el celular.</li>
-    <li><strong>Usa la misma nomenclatura</strong> siempre: <code>marca-sucursal-canal-número</code>.</li>
+    <li><strong>Usa la misma nomenclatura</strong> siempre: <code>sucursal-canal-número</code> para retail, con prefijo de marca solo cuando haga falta distinguir.</li>
     <li><strong>Pon el <code>Ref. CODIGO</code></strong> al final de cada mensaje.</li>
     <li><strong>Archiva</strong> las piezas de promociones que ya terminaron, para que el reporte no se llene de ruido.</li>
     <li><strong>Revisa el reporte cada semana</strong>, no al final de la campaña: así todavía hay tiempo de corregir la pieza que no está funcionando.</li>

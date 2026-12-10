@@ -11,55 +11,6 @@
 <link rel="stylesheet" href="assets/css/chrome.css?v=20261013-1307">
 
         <style>
-            /* V0.2 header styles */
-            .main-nav {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                padding: 16px 24px;
-                background: var(--color-bg);
-                border-bottom: 1px solid var(--color-borde);
-                font-family: var(--font-display);
-                min-height: 64px;
-            }
-            .main-nav .nav-inner {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 24px;
-                max-width: var(--container-max);
-                margin: 0 auto;
-                width: 100%;
-            }
-            .main-nav .nav-brand {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                text-decoration: none;
-                color: var(--color-texto);
-                flex-shrink: 0;
-            }
-            .main-nav .nav-brand-text {
-                font-weight: 800;
-                font-size: 1.1rem;
-            }
-            .main-nav .nav-links {
-                display: flex;
-                gap: 12px;
-                align-items: center;
-                flex-shrink: 0;
-            }
-            .main-nav .nav-links a {
-                color: var(--color-texto);
-                font-weight: 600;
-                font-size: 0.9rem;
-                text-decoration: none;
-                padding: 6px 12px;
-                border-radius: 8px;
-            }
-            .main-nav .nav-links a:hover {
-                background: var(--color-bg-alt);
-            }
             /* product-card-link: quitar decoración del enlace wrapper */
             .product-card-link { text-decoration: none; color: inherit; display: flex; flex-direction: column; height: 100%; }
             /* price-slot spans */
@@ -87,31 +38,10 @@
         <!-- <li><a href="menu/">Menú</a></li> -->
       </ul>
     </nav>
-    <!-- nav CTA buttons temporalmente ocultos (oct 2026)
-    <div class="clk-nav-cta">
-      <!-- <a class="clk-btn clk-btn-ghost" href="catalogos/equipos/">Acceso clientes</a> -->
-      <a class="clk-btn clk-btn-primary" href="https://wa.me/523413300001" target="_blank">WhatsApp</a>
-    </div>
-    -->
+    <!-- CTA del nav retirado (oct 2026). Si se reactiva, que apunte a un enlace corto
+         de go.celulink.mx para que las visitas queden contadas, no a wa.me directo. -->
   </div>
 </header>
-
-<nav class="main-nav clk-hide">
-  <div class="nav-inner">
-    <a href="./" class="nav-brand">
-      <img class="nav-brand-logo" style="height:32px;width:auto;display:block" src="assets/celulink-icono.png" alt="CeluLink">
-      <span class="nav-brand-text">celu<span class="link">link</span>.mx</span>
-    </a>
-    <div class="nav-links">
-      <a href="./catalogos/accesorios/">Gadgets</a>
-      <a href="./ofertas/">Ofertas</a>
-      <a href="#contacto">Contacto</a>
-      <a href="./menu/">Menú</a>
-      <span class="nav-tag">Payphone</span>
-    </div>
-  </div>
-</nav>
-
 
 <!-- ======= HERO PREMIUM (REDISEÑO 2026) ======= -->
 <section class="hero" id="inicio">
@@ -149,6 +79,7 @@
         </div>
       </div>
     </div>
+  </div>
   </div>
 </section>
 
@@ -271,7 +202,7 @@
 </section>
 
 <!-- ======= MARCAS ======= -->
-<section class="section">
+<section class="section" id="marcas">
   <div class="container">
     <div class="section-header">
       <span class="section-eyebrow">Marcas oficiales</span>
@@ -343,7 +274,7 @@
       cualquier duda sin pasar por call centers.
     </p>
     <div style="display:flex;gap:var(--space-3);justify-content:center;flex-wrap:wrap;">
-      <a class="clk-btn clk-btn-wa clk-btn-lg" href="https://wa.me/523413300001" target="_blank" rel="noopener">💬 WhatsApp Ventas · 341 330 0001</a>
+      <a class="clk-btn clk-btn-wa clk-btn-lg" href="https://go.celulink.mx/web-inicio-cta" target="_blank" rel="noopener">💬 WhatsApp Ventas · 341 330 0001</a>
       <a class="clk-btn clk-btn-dark clk-btn-lg" href="tel:+523414386105">📞 Atención directa · 341 438 6105</a>
       <a class="clk-btn clk-btn-ghost clk-btn-lg" href="mailto:ventas@celulink.mx">✉️ Email</a>
     </div>
@@ -367,50 +298,32 @@
         <ul>
           <li><a href="catalogos/equipos/">Equipos</a></li>
           <li><a href="catalogos/accesorios/">Accesorios</a></li>
-          <li><a href="#">Open Box</a></li>
-          <li><a href="#">Marcas</a></li>
+          <li><a href="ofertas/">Ofertas</a></li>
+          <li><a href="#marcas">Marcas</a></li>
         </ul>
       </div>
       <div>
-        <h4>Catálogo</h4>
+        <h4>Recursos</h4>
         <ul>
-          <!-- <li><a href="catalogos/equipos/">Acceso clientes</a></li> -->
-          <li><a href="catalogos/accesorios/">Accesorios</a></li>
           <li><a href="menu/">Menú completo</a></li>
+          <li><a href="docs/manual-enlaces/">Manual de Enlaces y QR</a></li>
         </ul>
       </div>
       <div>
-        <h4>Legal</h4>
+        <h4>Contacto</h4>
         <ul>
-          <li><a href="#">Aviso de privacidad</a></li>
-          <li><a href="#">PROFECO</a></li>
-          <li><a href="#">Cookies</a></li>
+          <li><a href="https://go.celulink.mx/web-inicio-cta" target="_blank" rel="noopener">WhatsApp ventas</a></li>
+          <li><a href="tel:+523414386105">341 438 6105</a></li>
+          <li><a href="mailto:ventas@celulink.mx">ventas@celulink.mx</a></li>
         </ul>
       </div>
     </div>
     <div class="clk-footer-bottom">
       <span>© 2026 CeluCenter · Distribuidor Autorizado Telcel</span>
-      <div class="legal"><a href="#">Aviso de privacidad</a><a href="#">Términos</a></div>
     </div>
   </div>
 </footer>
 <!-- ===== /FOOTER REDISEÑO 2026 ===== -->
-<footer class="clk-hide" style="display:none">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <img src="assets/celulink-icono.png" alt="CeluLink" style="height:40px;width:auto;">
-      <div class="footer-brand-text">
-        <strong>celulink.mx</strong>
-        <small>Sub-marca digital de CeluCenter · Guadalajara, Jalisco</small>
-      </div>
-    </div>
-    <div class="footer-links">
-      <a href="./">Inicio</a>
-      <a href="./menu/">Menú completo</a>
-      <a href="mailto:contacto@celulink.mx">Contacto</a>
-    </div>
-  </div>
-</footer>
 
 <!-- ===== /HEADER REDISEÑO 2026 ===== -->
 <!-- P2: inyecta precios reales desde Apps Script en el escaparate -->
