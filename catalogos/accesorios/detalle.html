@@ -1067,6 +1067,30 @@
                 if (img.nextElementSibling) img.nextElementSibling.style.display = 'flex';
             }
         }
+
+        function tryVariantImage(img) {
+            var urls;
+            try { urls = JSON.parse(img.dataset.variantUrls || '[]'); } catch(e) { urls = []; }
+            var attempt = parseInt(img.dataset.variantAttempt || '0') + 1;
+            img.dataset.variantAttempt = String(attempt);
+            if (attempt < urls.length) {
+                img.src = urls[attempt];
+                var slideEl = img.closest('.carousel-slide');
+                if (slideEl) {
+                    var thumb = document.querySelector('.carousel-thumb[data-idx="' + slideEl.dataset.idx + '"]');
+                    if (thumb) { thumb.src = urls[attempt]; thumb.style.display = ''; }
+                }
+            } else {
+                var slideEl = img.closest('.carousel-slide');
+                var idx = slideEl ? slideEl.dataset.idx : undefined;
+                if (slideEl) slideEl.remove();
+                if (idx !== undefined) {
+                    var thumb = document.querySelector('.carousel-thumb[data-idx="' + idx + '"]');
+                    if (thumb) thumb.remove();
+                }
+                carouselReindex();
+            }
+        }
         // Umbrales consistentes con catalogos/accesorios/index.html
         // Escalera por piezas
         const PIEZAS_DIAMANTE = 5;  // 5+ pzas → precio Diamante (listaM)
@@ -1520,16 +1544,30 @@
                 return `<div class="carousel-main"><div class="detail-image-placeholder" style="display:flex;align-items:center;justify-content:center;width:100%;height:300px;">📦</div></div>`;
             }
 
-            // Construir URLs de fotos secundarias: CODIGO-2.png, CODIGO-3.png ... CODIGO-6.png
-            // El archivo base viene en product.archivo (ej: "GAR142.png")
+            // Construir URLs de fotos secundarias desde ambas bases y extensiones
             const archivoBase = product.archivo ? product.archivo.replace(/([0-9])[A-Z](\.png)$/i, '$1$2') : '';
-            const extraUrls = [];
+            const codigo = product.codigo || '';
+            const baseNames = new Set();
             if (archivoBase) {
                 const dotIdx = archivoBase.lastIndexOf('.');
-                const baseName = dotIdx >= 0 ? archivoBase.substring(0, dotIdx) : archivoBase;
-                const ext = dotIdx >= 0 ? archivoBase.substring(dotIdx) : '.png';
+                const bn = dotIdx >= 0 ? archivoBase.substring(0, dotIdx) : archivoBase;
+                baseNames.add(bn);
+            }
+            if (codigo) baseNames.add(codigo);
+
+            const extraSlides = [];
+            if (baseNames.size > 0) {
                 for (let i = 2; i <= 6; i++) {
-                    extraUrls.push(`${PHOTO_BASE_URL}${baseName}-${i}${ext}`);
+                    const urls = [];
+                    baseNames.forEach(name => {
+                        IMG_EXTENSIONS.forEach(ext => {
+                            IMG_BASES.forEach(base => {
+                                urls.push(base + name + '-' + i + ext);
+                            });
+                        });
+                    });
+                    const unique = urls.filter((u, idx) => urls.indexOf(u) === idx);
+                    extraSlides.push({num: i, urls: unique});
                 }
             }
 
@@ -1540,12 +1578,14 @@
                          onerror="tryNextImage(this)">
                 </div>`;
 
-            // Slides secundarios (se auto-eliminan si la imagen no existe)
-            extraUrls.forEach((url, i) => {
+            // Slides secundarios (prueban múltiples URLs antes de eliminarse)
+            extraSlides.forEach((variant, i) => {
+                const urlsJson = JSON.stringify(variant.urls).replace(/'/g, '&#39;');
                 slidesHtml += `
                 <div class="carousel-slide" data-idx="${i + 1}">
-                    <img src="${escapeHtml(url)}" alt="${escapeHtml(product.nombre)} foto ${i + 2}" class="detail-image"
-                         onerror="this.closest('.carousel-slide').remove(); carouselReindex();">
+                    <img src="${escapeHtml(variant.urls[0])}" data-variant-urls='${urlsJson}'
+                         alt="${escapeHtml(product.nombre)} foto ${variant.num}" class="detail-image"
+                         onerror="tryVariantImage(this)">
                 </div>`;
             });
 
@@ -1555,12 +1595,12 @@
                      src="${escapeHtml(product.imagenUrl)}" alt="Foto 1"
                      onclick="carouselGoTo(0)"
                      onerror="this.remove(); carouselReindex();">`;
-            extraUrls.forEach((url, i) => {
+            extraSlides.forEach((variant, i) => {
                 thumbsHtml += `
                 <img class="carousel-thumb" data-idx="${i + 1}"
-                     src="${escapeHtml(url)}" alt="Foto ${i + 2}"
+                     src="${escapeHtml(variant.urls[0])}" alt="Foto ${variant.num}"
                      onclick="carouselGoTo(${i + 1})"
-                     onerror="this.remove(); carouselReindex();">`;
+                     onerror="this.style.display='none'">`;
             });
 
             return `
