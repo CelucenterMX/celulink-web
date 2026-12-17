@@ -592,7 +592,7 @@
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyIMh3orFnX-huWtsWPYX3Olb-QGNg8U70SsFWrpHRhqCTTCl5sv-b0Ly7g7YJlYFzCYw/exec';
 const TOKEN = 'CELUCENTER_SECURE_2025';
 const PHOTO_BASE_URL = 'https://raw.githubusercontent.com/piztian/Accesorios-Celucenter/main/fotos/';
-const GITHUB_FALLBACK = 'https://celulink.mx/assets/accesorios/';
+const GITHUB_FALLBACK = '/assets/accesorios/';
 
 const CAT_ICONS = {
     'BOCINAS':'🔊','CARGADORES':'⚡','AUDÍFONOS':'🎧','MEMORIAS':'💾',
@@ -655,37 +655,37 @@ let categoryOrder = [];
 let activeFilter = (params.get('cat') || 'ALL').trim().toUpperCase();
 
 const IMG_EXTENSIONS = ['.jpg', '.png', '.webp', '.jpeg'];
-const IMG_BASES = [PHOTO_BASE_URL, GITHUB_FALLBACK];
+const IMG_BASES = [GITHUB_FALLBACK, PHOTO_BASE_URL];
 
 function tryNextImage(img) {
     if (!img.dataset.attempts) img.dataset.attempts = '0';
     var attempt = parseInt(img.dataset.attempts);
     var codigo = img.dataset.codigo || '';
     var archivo = img.dataset.archivo || '';
-
-    // Build list of URLs to try
     var urls = [];
-    // First: original archivo with both bases
-    if (archivo) {
-        IMG_BASES.forEach(function(base) { urls.push(base + archivo); });
-    }
-    // Then: codigo with all extensions and both bases
+    // Primero TODAS las rutas locales
+    if (archivo) urls.push(GITHUB_FALLBACK + archivo);
     if (codigo) {
         IMG_EXTENSIONS.forEach(function(ext) {
-            IMG_BASES.forEach(function(base) { urls.push(base + codigo + ext); });
+            urls.push(GITHUB_FALLBACK + codigo + ext);
         });
-        // Also try URL-encoded spaces as %20
         IMG_EXTENSIONS.forEach(function(ext) {
-            IMG_BASES.forEach(function(base) { urls.push(base + encodeURIComponent(codigo) + ext); });
+            urls.push(GITHUB_FALLBACK + encodeURIComponent(codigo) + ext);
         });
     }
-    // Deduplicate
+    // Después las remotas (piztian)
+    if (archivo) urls.push(PHOTO_BASE_URL + archivo);
+    if (codigo) {
+        IMG_EXTENSIONS.forEach(function(ext) {
+            urls.push(PHOTO_BASE_URL + codigo + ext);
+        });
+        IMG_EXTENSIONS.forEach(function(ext) {
+            urls.push(PHOTO_BASE_URL + encodeURIComponent(codigo) + ext);
+        });
+    }
     urls = urls.filter(function(u, i) { return urls.indexOf(u) === i; });
-
     attempt++;
     img.dataset.attempts = String(attempt);
-
-    // Skip the URL that just failed (attempt 1 = first src already tried)
     if (attempt < urls.length) {
         img.src = urls[attempt];
     } else {
@@ -709,7 +709,7 @@ function buildProductCard(p) {
         : isNuevo ? '<span class="badge-nuevo">NUEVO</span>'
         : isAgotado ? '<span class="badge-agotado">Agotado</span>' : '';
 
-    const imgSrc = archivo ? (PHOTO_BASE_URL + archivo) : (codigo ? (PHOTO_BASE_URL + codigo + '.jpg') : '');
+    const imgSrc = archivo ? (GITHUB_FALLBACK + archivo) : (codigo ? (GITHUB_FALLBACK + codigo + '.png') : '');
     const imgHtml = imgSrc
         ? `<img src="${escapeHtml(imgSrc)}" data-codigo="${escapeHtml(codigo)}" data-archivo="${escapeHtml(archivo)}" alt="${escapeHtml(p.nombre||'')}" class="product-img" loading="lazy" onerror="tryNextImage(this)">
            <div class="img-placeholder">📷</div>`
