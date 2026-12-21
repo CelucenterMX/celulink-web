@@ -819,14 +819,21 @@ async function loadCatalog() {
         // Compute brand from product name (nombreCategoria is unreliable)
         allProducts.forEach(p => { p._marca = extractMarca(p.producto); });
 
+        // Count products per brand; only show brands with 3+ products
+        const brandCount = {};
+        allProducts.forEach(p => { if (p._marca) brandCount[p._marca] = (brandCount[p._marca] || 0) + 1; });
+        const validBrands = new Set(Object.keys(brandCount).filter(b => brandCount[b] >= 3));
+        allProducts.forEach(p => { if (!validBrands.has(p._marca)) p._marca = 'OTROS'; });
+
         // Build marca buttons (Hermes style pills)
-        const marcas = [...new Set(allProducts.map(p => p._marca).filter(Boolean))].sort();
+        const marcas = [...validBrands].sort();
+        marcas.push('OTROS');
         const container = document.getElementById('marcaButtons');
         marcas.forEach(m => {
             const btn = document.createElement('button');
             btn.className = 'filter-btn';
             btn.dataset.marca = m;
-            btn.textContent = m;
+            btn.textContent = m + ' (' + (m === 'OTROS' ? allProducts.filter(p => p._marca === 'OTROS').length : brandCount[m]) + ')';
             btn.onclick = () => selectMarca(m);
             container.appendChild(btn);
         });
