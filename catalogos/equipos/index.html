@@ -797,14 +797,30 @@ function enterApp() {
 // ============================================================
 // CATALOG
 // ============================================================
+function extractMarca(producto) {
+    const name = (producto || '').trim().toUpperCase();
+    const first = name.split(/\s+/)[0] || '';
+    // Map known multi-word or alias brands to a single label
+    const BRAND_MAP = {
+        'LCD,': 'LCD', 'COMPONENT': 'COMPONENTE', 'INTERNAL': 'COMPONENTE',
+        'TOM': 'TOM FORD', 'KATE': 'KATE SPADE', 'MARC': 'MARC JACOBS',
+        'HUGO': 'HUGO BOSS', 'CALVIN': 'CALVIN KLEIN', 'KENNETH': 'KENNETH COLE',
+        'CUTLER': 'CUTLER AND GROSS'
+    };
+    return BRAND_MAP[first] || first;
+}
+
 async function loadCatalog() {
     try {
         const res = await fetch(`${APPS_SCRIPT_URL}?action=catalog&token=${TOKEN}`);
         const data = await res.json();
         allProducts = (data.products || []).filter(p => p.precioPublico && p.precioPublico > 0);
 
+        // Compute brand from product name (nombreCategoria is unreliable)
+        allProducts.forEach(p => { p._marca = extractMarca(p.producto); });
+
         // Build marca buttons (Hermes style pills)
-        const marcas = [...new Set(allProducts.map(p => p.nombreCategoria).filter(Boolean))].sort();
+        const marcas = [...new Set(allProducts.map(p => p._marca).filter(Boolean))].sort();
         const container = document.getElementById('marcaButtons');
         marcas.forEach(m => {
             const btn = document.createElement('button');
@@ -858,7 +874,7 @@ function applyFilters() {
     const getPrice = p => p.precioPublico || 0;
 
     filteredProducts = allProducts.filter(p => {
-        if (selectedMarca && p.nombreCategoria !== selectedMarca) return false;
+        if (selectedMarca && p._marca !== selectedMarca) return false;
         if (search && !(p.producto + ' ' + p.codigo).toLowerCase().includes(search)) return false;
         if (!showAgotados && p.existencias <= 0) return false;
         const price = getPrice(p);
@@ -1142,7 +1158,7 @@ function renderCard(p) {
             '<div class="img-placeholder" ' + (imgUrl ? 'style="display:none"' : '') + '><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01" stroke-width="2"/></svg><span style="font-size:11px;color:#bbb;">Imagen pendiente</span></div>' +
             (isOut ? '<div class="agotado-overlay">AGOTADO</div>' : '') +
         '</div>' +
-        '<div class="brand">' + escapeHtml(p.nombreCategoria || '') + '</div>' +
+        '<div class="brand">' + escapeHtml(p._marca || '') + '</div>' +
         '<div class="name">' + escapeHtml(p.producto) + '</div>' +
         badgesHtml +
         priceHtml +
