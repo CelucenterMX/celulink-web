@@ -130,7 +130,14 @@
   .filters-sub input[type="number"] { width: 90px; }
   .filters-sub label { font-size: 11px; color: #888; }
 
-  .filter-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .filter-row select {
+    flex: 1; min-width: 180px; padding: 8px 12px;
+    border: 1px solid #ddd; border-radius: 8px;
+    font-size: 13px; background: white; color: #333;
+    cursor: pointer; appearance: auto;
+  }
+  .filter-row select:focus { outline: none; border-color: #1e3c72; }
   .filter-btn {
     padding: 6px 14px;
     border: 1px solid #ddd;
@@ -139,6 +146,7 @@
     cursor: pointer;
     font-size: 12px;
     transition: all .2s;
+    white-space: nowrap;
   }
   .filter-btn:hover { background: #f0f0f0; }
   .filter-btn.active { background: #1e3c72; color: white; border-color: #1e3c72; }
@@ -621,9 +629,11 @@
         </select>
     </div>
 
-    <div class="filter-row" id="marcaButtons">
-        <button class="filter-btn active" data-marca="">TODAS</button>
-        <button class="filter-btn" id="btnAgotados" data-special="agotados">AGOTADO (<span id="agotadosCount">0</span>)</button>
+    <div class="filter-row">
+        <select id="marcaSelect" onchange="selectMarca(this.value)">
+            <option value="">TODAS LAS MARCAS</option>
+        </select>
+        <button class="filter-btn" id="btnAgotados" data-special="agotados" onclick="toggleAgotados()">AGOTADO (<span id="agotadosCount">0</span>)</button>
     </div>
     <div class="result-count">Mostrando <strong id="resultCount">0</strong> productos</div>
 </div>
@@ -825,17 +835,15 @@ async function loadCatalog() {
         const validBrands = new Set(Object.keys(brandCount).filter(b => brandCount[b] >= 3));
         allProducts.forEach(p => { if (!validBrands.has(p._marca)) p._marca = 'OTROS'; });
 
-        // Build marca buttons (Hermes style pills)
+        // Build marca dropdown
         const marcas = [...validBrands].sort();
         marcas.push('OTROS');
-        const container = document.getElementById('marcaButtons');
+        const sel = document.getElementById('marcaSelect');
         marcas.forEach(m => {
-            const btn = document.createElement('button');
-            btn.className = 'filter-btn';
-            btn.dataset.marca = m;
-            btn.textContent = m + ' (' + (m === 'OTROS' ? allProducts.filter(p => p._marca === 'OTROS').length : brandCount[m]) + ')';
-            btn.onclick = () => selectMarca(m);
-            container.appendChild(btn);
+            const opt = document.createElement('option');
+            opt.value = m;
+            opt.textContent = m + ' (' + (m === 'OTROS' ? allProducts.filter(p => p._marca === 'OTROS').length : brandCount[m]) + ')';
+            sel.appendChild(opt);
         });
 
         // Stats
@@ -852,13 +860,8 @@ async function loadCatalog() {
 }
 
 function selectMarca(marca) {
-    selectedMarca = (selectedMarca === marca) ? '' : marca;
-    document.querySelectorAll('#marcaButtons .filter-btn').forEach(b => {
-        if (b.dataset.special) return;
-        b.classList.toggle('active', b.dataset.marca === selectedMarca);
-    });
-    // "TODAS" button
-    document.querySelector('#marcaButtons .filter-btn[data-marca=""]').classList.toggle('active', !selectedMarca);
+    selectedMarca = marca || '';
+    document.getElementById('marcaSelect').value = selectedMarca;
     applyFilters();
 }
 
@@ -1177,8 +1180,6 @@ function renderCard(p) {
     '</div>';
 }
 
-// Marca pills click handler (TODAS button)
-document.querySelector('#marcaButtons .filter-btn[data-marca=""]').onclick = () => { selectedMarca = ''; document.querySelectorAll('#marcaButtons .filter-btn').forEach(b => { if (!b.dataset.special) b.classList.toggle('active', b.dataset.marca === ''); }); applyFilters(); };
 document.getElementById('btnAgotados').onclick = toggleAgotados;
 </script>
 <a class="clk-wa" href="https://go.celulink.mx/web-eq-flotante" target="_blank" aria-label="WhatsApp">💬</a>
