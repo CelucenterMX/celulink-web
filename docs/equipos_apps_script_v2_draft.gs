@@ -62,7 +62,7 @@ var SESSIONS_SHEET = 'Sesiones';
 var SESSION_TTL_HOURS = 24;
 var MAX_LOGIN_ATTEMPTS = 5;
 var LOCKOUT_MINUTES = 15;
-var BITRIX_WEBHOOK = 'https://celucenter.bitrix24.es/rest/9/REVOKED_TOKEN/';
+var BITRIX_WEBHOOK = PropertiesService.getScriptProperties().getProperty('BITRIX_WEBHOOK');
 var BITRIX_USER_CRIS = 9;
 
 // Columnas de la hoja Registro (base 0):

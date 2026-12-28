@@ -23,7 +23,7 @@
 var TOKEN = 'CELUCENTER_EQUIPOS_2026';
 var SHEET_ID = '1dN0Z8RER0i1bWwWvy6uHz2A_A7dg7mI1KzWTEzSnrdY';
 var REGISTER_SHEET = 'Registro';
-var BITRIX_WEBHOOK = 'https://celucenter.bitrix24.es/rest/9/REVOKED_TOKEN/';
+var BITRIX_WEBHOOK = PropertiesService.getScriptProperties().getProperty('BITRIX_WEBHOOK');
 var BITRIX_USER_CRIS = 9;
 
 // Configuracion de las 3 listas fuente
