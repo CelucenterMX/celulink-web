@@ -189,19 +189,34 @@
             padding: 24px 32px;
         }
 
-        /* ===== FILTERS ===== */
+        /* ===== PRODUCTS CONTAINER (Premium wrapper) ===== */
+        #productsContainer {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px) saturate(150%);
+            -webkit-backdrop-filter: blur(12px) saturate(150%);
+            border-radius: 24px;
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04), 0 1px 4px rgba(0, 0, 0, 0.02);
+            min-height: 400px;
+        }
+
+        /* ===== FILTERS (Glassmorphism) ===== */
         .filters-section {
             display: flex;
             align-items: center;
             gap: 12px;
             margin-bottom: 0;
             flex-wrap: wrap;
-            background: #fff;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.06);
-            padding: 16px 40px;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            padding: 14px 40px;
             border-radius: 0;
             position: sticky;
-            top: 72px;
+            top: 0;
             z-index: 50;
         }
 
@@ -322,20 +337,31 @@
         }
         .results-count span { color: #1e3c72; font-weight: 600; }
 
+        /* ===== INFO BANNER (Premium) ===== */
+        .info-banner {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.06), rgba(37, 99, 235, 0.06)) !important;
+            border: 1px solid rgba(124, 58, 237, 0.12) !important;
+            border-radius: 16px !important;
+            padding: 14px 20px !important;
+            margin-bottom: 20px !important;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
         /* ===== LOADING & ERROR ===== */
         .loading, .error {
             text-align: center;
             padding: 60px 20px;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 20px;
+            box-shadow: none;
         }
 
         .loading-spinner {
             width: 50px;
             height: 50px;
-            border: 4px solid #e0e0e0;
-            border-top-color: #1e3c72;
+            border: 4px solid rgba(124, 58, 237, 0.12);
+            border-top-color: #7C3AED;
             border-radius: 50%;
             animation: spin 1s linear infinite;
             margin: 0 auto 20px;
@@ -349,7 +375,7 @@
         .products-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 20px;
+            gap: 24px;
         }
         .products-grid.grid-2 { grid-template-columns: repeat(2, 1fr); }
         .products-grid.grid-3 { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
@@ -382,21 +408,23 @@
             .results-count { font-size: 11px; }
         }
 
-        /* ===== PRODUCT CARD ===== */
+        /* ===== PRODUCT CARD (Premium) ===== */
         .product-card {
             background: white;
-            border-radius: 12px;
+            border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-            transition: all 0.2s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
             display: flex;
             flex-direction: column;
             position: relative;
             min-width: 0;
+            border: 1px solid rgba(0,0,0,0.04);
         }
         .product-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(124, 58, 237, 0.12), 0 4px 12px rgba(0,0,0,0.08);
+            border-color: rgba(124, 58, 237, 0.15);
         }
 
         .product-card-link {
@@ -413,9 +441,9 @@
         .product-image-wrapper {
             position: relative;
             aspect-ratio: 1 / 1;
-            background: #fafafa;
+            background: linear-gradient(180deg, #fafbfc 0%, #f0f2f5 100%);
             overflow: hidden;
-            border-radius: 12px 12px 0 0;
+            border-radius: 20px 20px 0 0;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -689,10 +717,10 @@
         .cart-add-btn {
             flex: 1;
             min-width: 0;
-            height: 34px;
-            padding: 0 12px;
-            border-radius: 8px;
-            background: #1e3c72;
+            height: 36px;
+            padding: 0 14px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
             color: #fff;
             border: none;
             font-size: 12px;
@@ -702,13 +730,14 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
-            transition: all 0.2s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             font-family: 'Poppins', sans-serif;
             white-space: nowrap;
             position: relative;
             z-index: 5;
+            box-shadow: 0 2px 8px rgba(30, 60, 114, 0.2);
         }
-        .cart-add-btn:hover { background: #2a5298; transform: scale(1.02); }
+        .cart-add-btn:hover { background: linear-gradient(135deg, #2a5298 0%, #3b6cc4 100%); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(30, 60, 114, 0.3); }
         .cart-add-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
 
         .cart-add-btn.in-cart {
@@ -1273,7 +1302,8 @@
             .search-bar { display: none; }
             .mobile-search-btn { display: flex; }
             .container { padding: 16px; }
-            .filters-section { gap: 8px; padding: 12px 16px; top: 60px; }.filter-right { margin-left: 0; width: 100%; justify-content: space-between; }
+            #productsContainer { padding: 14px; border-radius: 18px; }
+            .filters-section { gap: 8px; padding: 12px 16px; top: 0; }.filter-right { margin-left: 0; width: 100%; justify-content: space-between; }
             .category-select { min-width: 120px; font-size: 11px; }
         }
 
@@ -1402,59 +1432,264 @@
     </header>
 -->
 
-    <!-- Nav estilo index (patron nav.clk-hide) V0.2 -->
-    <nav class="main-nav clk-hide">
-      <div class="nav-inner">
-        <a href="../../" class="nav-brand">
-          <img class="nav-brand-logo" style="height:32px;width:auto;display:block" src="https://raw.githubusercontent.com/piztian/celulink/main/fotos/Celulink%20logo%20(2).png" alt="CeluLink">
-          <span class="nav-brand-text">celu<span class="link">link</span>.mx</span>
-        </a>
-        <div class="nav-links">
-          <a href="../../">Inicio</a>
-        </div>
+    <!-- ======= HERO BENTO COMPACTO (Accesorios) ======= -->
+    <style>
+    .acc-hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1a0533 0%, #1e1b4b 25%, #172554 50%, #0c1445 75%, #1a0533 100%);
+      color: white;
+      padding: 0;
+    }
+    .acc-hero-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .acc-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+    }
+    .acc-blob-1 {
+      width: 500px; height: 500px;
+      top: -30%; left: -5%;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.5) 0%, transparent 70%);
+    }
+    .acc-blob-2 {
+      width: 400px; height: 400px;
+      bottom: -40%; right: -5%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.45) 0%, transparent 70%);
+    }
+    .acc-hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 32px 18px;
+    }
+    /* Top row: nav */
+    .acc-hero-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .acc-hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: white;
+    }
+    .acc-hero-brand img { height: 32px; width: auto; display: block; }
+    .acc-hero-brand span {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+    .acc-hero-nav-links {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .acc-hero-nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+    .acc-hero-nav-links a:hover { background: rgba(255,255,255,0.1); color: white; }
+
+    /* Bento grid */
+    .acc-bento {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 12px;
+    }
+    .acc-bcard {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 18px 20px;
+      transition: all 0.3s ease;
+    }
+    .acc-bcard:hover {
+      border-color: rgba(255,255,255,0.22);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
+    /* Card 1: title + search */
+    .acc-bcard-main {
+      grid-column: 1;
+      grid-row: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+    .acc-bcard-main h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.6rem;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .acc-bcard-main h1 .acc-accent {
+      background: linear-gradient(135deg, #7C3AED 0%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .acc-bcard-main p {
+      font-size: 0.85rem;
+      opacity: 0.7;
+      margin: 0;
+    }
+    .acc-search-glass {
+      width: 100%;
+      max-width: 400px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1);
+      color: white;
+      font-size: 0.9rem;
+      font-family: 'Poppins', sans-serif;
+      outline: none;
+      transition: all 0.3s ease;
+      margin-top: 4px;
+    }
+    .acc-search-glass::placeholder { color: rgba(255,255,255,0.5); }
+    .acc-search-glass:focus {
+      border-color: rgba(124, 58, 237, 0.6);
+      background: rgba(255,255,255,0.15);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+    }
+    /* Card 2: shipping */
+    .acc-bcard-ship {
+      grid-column: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+    .acc-bcard-ship strong {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .acc-bcard-ship .ship-brands {
+      font-size: 0.75rem;
+      opacity: 0.7;
+      line-height: 1.4;
+    }
+    /* Card 3: catalog digital CTA */
+    .acc-bcard-cat {
+      grid-column: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      background: rgba(124, 58, 237, 0.15);
+      border-color: rgba(124, 58, 237, 0.25);
+      text-decoration: none;
+      color: white;
+    }
+    .acc-bcard-cat:hover { border-color: rgba(124, 58, 237, 0.45); }
+    .acc-bcard-cat strong { font-size: 0.88rem; }
+    .acc-bcard-cat small { font-size: 0.72rem; opacity: 0.65; }
+
+    .acc-btn-glass {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.12);
+      border: none;
+      color: white;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-shadow: 4px 4px 10px rgba(0,0,0,0.2), -2px -2px 6px rgba(255,255,255,0.05);
+    }
+    .acc-btn-glass:hover {
+      background: rgba(255,255,255,0.18);
+      transform: translateY(-1px);
+    }
+    .acc-btn-wa {
+      background: rgba(37, 211, 102, 0.2);
+      border: 1px solid rgba(37, 211, 102, 0.35);
+    }
+    .acc-btn-wa:hover { background: rgba(37, 211, 102, 0.3); }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .acc-hero-inner { padding: 14px 16px 14px; }
+      .acc-bento {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .acc-bcard-main h1 { font-size: 1.3rem; }
+      .acc-bcard-ship, .acc-bcard-cat { padding: 14px; }
+      .acc-hero-nav-links a { font-size: 0.78rem; padding: 5px 10px; }
+    }
+    @media (max-width: 480px) {
+      .acc-hero-brand span { display: none; }
+    }
+    </style>
+
+    <section class="acc-hero">
+      <div class="acc-hero-bg">
+        <div class="acc-blob acc-blob-1"></div>
+        <div class="acc-blob acc-blob-2"></div>
       </div>
-    </nav>
-
-    <!-- Search bar (movido del clk-nav, antes en clk-nav-cta) -->
-    <div style="background:var(--color-bg-alt);padding:10px 32px;border-bottom:1px solid var(--color-borde);">
-      <input type="text" id="searchInput" placeholder="🔍 Buscar accesorios..." oninput="filterProducts()" style="width:100%;max-width:480px;padding:9px 16px;border:1px solid var(--color-borde);border-radius:var(--radius-pill);font-family:inherit;font-size:0.9rem;background:var(--color-bg);">
-    </div>
-
-
-<!-- clk-catalog-header comentado V0.2 -->
-<!--
-    <section class="clk-catalog-header">
-      <div class="clk-container">
-        <div class="clk-catalog-header-left">
-          <img src="celucenter_logo.png" alt="Celucenter">
-          <div>
-            <h1>Catálogo de Accesorios</h1>
-            <p>Micas, cargadores, audio y más · precios mayorista (2X / F / G)</p>
-            <div class="clk-catalog-header-stats">
-              <span>📦 Catálogo completo</span>
-              <span>🏷️ 8 categorías</span>
-              <span>🟢 Stock en tiempo real</span>
-            </div>
+      <div class="acc-hero-inner">
+        <!-- Nav -->
+        <div class="acc-hero-nav">
+          <a href="../../" class="acc-hero-brand">
+            <img src="https://raw.githubusercontent.com/piztian/celulink/main/fotos/Celulink%20logo%20(2).png" alt="CeluLink">
+            <span>celulink.mx</span>
+          </a>
+          <div class="acc-hero-nav-links">
+            <a href="../../">Inicio</a>
+            <a href="../equipos/">Equipos</a>
+            <a class="acc-btn-wa" href="https://go.celulink.mx/web-acc-volumen" target="_blank" rel="noopener">WhatsApp</a>
           </div>
         </div>
-        <div class="clk-catalog-header-right">
-          <a class="clk-btn" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.3);" href="https://go.celulink.mx/web-acc-header" target="_blank">💬 WhatsApp</a>
+        <!-- Bento cards -->
+        <div class="acc-bento">
+          <!-- Card 1: Title + Search -->
+          <div class="acc-bcard acc-bcard-main">
+            <h1>Catálogo de <span class="acc-accent">Accesorios</span></h1>
+            <p>Micas, cargadores, audio y más — precios por volumen</p>
+            <input type="text" id="searchInput" class="acc-search-glass" placeholder="Buscar accesorios..." oninput="filterProducts()">
+          </div>
+          <!-- Card 2: Shipping -->
+          <div class="acc-bcard acc-bcard-ship">
+            <strong>Envíos a todo México</strong>
+            <div class="ship-brands">Estafeta · DHL · FedEx<br>Tú eliges</div>
+          </div>
+          <!-- Card 3: Catálogo Digital -->
+          <a class="acc-bcard acc-bcard-cat" href="/catalogos/digital/">
+            <strong>Catálogo Digital</strong>
+            <small>Navega o descarga PDF</small>
+            <span class="acc-btn-glass">Ver online</span>
+          </a>
         </div>
       </div>
     </section>
--->
-
-    <!-- ── Banner de envíos ── -->
-    <div style="background:linear-gradient(90deg,#0D1B2A 0%,#1a2f4a 100%);padding:11px 32px;text-align:center;border-bottom:2px solid #29ABE2;">
-        <span style="color:#fff;font-size:0.88rem;font-weight:500;font-family:'Poppins',sans-serif;letter-spacing:0.01em;">
-            📦 Envíos a todo México por
-            <strong style="color:#F7A800;">Estafeta</strong>,
-            <strong style="color:#29ABE2;">DHL</strong> o
-            <strong style="color:#8DC63F;">FedEx</strong>
-            <span style="color:rgba(255,255,255,0.4);margin:0 6px;">—</span>
-            <span style="color:#29ABE2;font-weight:600;">tú eliges</span>
-        </span>
-    </div>
 
 
     <!-- Mobile Search Overlay -->
@@ -1466,25 +1701,6 @@
     </div>
 
     <div class="container">
-
-
-        <!-- Banner Catálogo Digital -->
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#0B2545,#1e3c72);border-radius:14px;padding:16px 20px;margin-bottom:16px;flex-wrap:wrap;">
-            <div style="color:#fff;">
-                <div style="font-size:14px;font-weight:700;margin-bottom:2px;">Catálogo Digital</div>
-                <div style="font-size:12px;color:rgba(255,255,255,0.7);">Navega por categoría o descarga como PDF</div>
-            </div>
-            <div style="display:flex;gap:8px;flex-shrink:0;">
-                <a href="/catalogos/digital/" style="display:flex;align-items:center;gap:6px;padding:8px 16px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;border-radius:8px;text-decoration:none;font-size:12px;font-weight:600;font-family:Poppins,sans-serif;transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.25)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">
-                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                    Ver online
-                </a>
-                <a href="/catalogos/digital/#pdf" target="_blank" style="display:flex;align-items:center;gap:6px;padding:8px 16px;background:#E31837;color:#fff;border-radius:8px;text-decoration:none;font-size:12px;font-weight:600;font-family:Poppins,sans-serif;transition:background 0.2s;" onmouseover="this.style.background='#c0122d'" onmouseout="this.style.background='#E31837'">
-                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    Descargar PDF
-                </a>
-            </div>
-        </div>
 
         <!-- Filters -->
         <div class="filters-section">

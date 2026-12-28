@@ -43,63 +43,325 @@
   </div>
 </header>
 
-<!-- ======= HERO PREMIUM (REDISEÑO 2026) ======= -->
-<section class="hero" id="inicio">
-  <div class="container">
-    <div class="hero-grid">
-    <div>
-      <span class="hero-pre">Accesorios a tu medida</span>
-      <h1>Más piezas, mejor precio.<br><span class="accent">Así de sencillo.</span></h1>
-      <p class="hero-sub">
-        Agrega al carrito y el precio baja solo. 4 niveles: Normal, Plus, Pro, Diamante.
-        Sin trámites, sin cuotas mínimas.
-      </p>
-      <div class="hero-ctas">
-        <a class="clk-btn clk-btn-primary clk-btn-lg" href="./catalogos/accesorios/">Ver accesorios</a>
-        <!-- CTA WhatsApp temporalmente oculto (oct 2026)
-        <a class="clk-btn clk-btn-wa clk-btn-lg" href="https://wa.me/523413300001?text=Hola%2C%20me%20interesa%20informaci%C3%B3n%20sobre%20Celulink" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
-        -->
-      </div>
-    </div>
-    <div class="hero-visual">
-      <div class="hero-floating hero-floating-1">
-        <div class="icon">★</div>
-        <div>
-          <strong>Mayoreo</strong>
-        </div>
-      </div>
-      <div class="hero-phone">
-        <img src="https://raw.githubusercontent.com/piztian/Accesorios-Celucenter/main/fotos/POW-5.png" alt="Accesorio POW-5 Magnet">
-      </div>
-      <div class="hero-floating hero-floating-2">
-        <div class="icon">4</div>
-        <div>
-          <strong>Niveles de precio</strong>
-          <span>Normal · Plus · Pro · Diamante</span>
-        </div>
-      </div>
-    </div>
-  </div>
-  </div>
-</section>
+<!-- ======= HERO BENTO GRID (REDISEÑO 2026) ======= -->
+<style>
+/* ---- Hero Bento: Gradient Mesh Background ---- */
+.hero-bento {
+  position: relative;
+  overflow: hidden;
+  background: var(--grad-mesh);
+  color: white;
+  padding: var(--space-9) 0 var(--space-8);
+  /* Parallax perspective container */
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  will-change: transform;
+}
+.blob-1 {
+  width: 700px; height: 700px;
+  top: -15%; left: -10%;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.55) 0%, transparent 70%);
+}
+.blob-2 {
+  width: 600px; height: 600px;
+  bottom: -20%; right: -8%;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.50) 0%, transparent 70%);
+}
+.blob-3 {
+  width: 400px; height: 400px;
+  top: 40%; left: 45%;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.35) 0%, transparent 70%);
+}
 
-<!-- ======= STRIP DE CONFIANZA ======= -->
-<section class="trust-strip">
+/* ---- Bento Grid Layout ---- */
+.bento-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto auto;
+  gap: var(--space-4);
+}
+
+/* ---- Glassmorphism Cards ---- */
+.bento-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: var(--space-6);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.bento-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Card 1: Hero Principal — col 1-2, row 1-2 */
+.bento-main {
+  grid-column: 1 / 3;
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-8) var(--space-7);
+}
+.bento-main .hero-pre {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: rgba(255, 255, 255, 0.10);
+  color: white;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-5);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  width: fit-content;
+}
+.bento-main h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  margin-bottom: var(--space-5);
+}
+.bento-main h1 .accent {
+  background: linear-gradient(135deg, var(--purple) 0%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.bento-main p {
+  font-size: 1.08rem;
+  opacity: 0.85;
+  max-width: 480px;
+  line-height: 1.6;
+  margin-bottom: var(--space-6);
+}
+
+/* Card 2: Equipos — col 3, row 1 */
+.bento-equipos {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  text-align: center;
+  color: white;
+  text-decoration: none;
+}
+.bento-equipos img {
+  width: 100%;
+  max-width: 160px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.4));
+  transition: transform 0.4s ease;
+}
+.bento-equipos:hover img { transform: scale(1.06) rotate(-2deg); }
+.bento-equipos span {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+.bento-equipos small {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* Card 3: Accesorios — col 3, row 2 */
+.bento-acc {
+  grid-column: 3;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  text-align: center;
+  color: white;
+  text-decoration: none;
+  background: rgba(124, 58, 237, 0.15);
+  border-color: rgba(124, 58, 237, 0.3);
+}
+.bento-acc:hover { border-color: rgba(124, 58, 237, 0.5); }
+.bento-acc span {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+.bento-acc small {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* Card 4: Stats — col 1, row 3 */
+.bento-stats {
+  grid-column: 1;
+  grid-row: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-1);
+}
+.bento-stats strong {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--purple) 0%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+.bento-stats span {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  margin-top: var(--space-1);
+}
+
+/* Card 5: WhatsApp CTA — col 2-3, row 3 */
+.bento-cta {
+  grid-column: 2 / 4;
+  grid-row: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-2);
+}
+.bento-cta strong {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.bento-cta p {
+  font-size: 0.88rem;
+  opacity: 0.75;
+  margin-bottom: var(--space-2);
+}
+
+/* ---- Neumorphism Buttons ---- */
+.btn-neu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  border-radius: 14px;
+  color: white;
+  font-family: var(--font-cta);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow:
+    6px 6px 16px rgba(0, 0, 0, 0.3),
+    -4px -4px 12px rgba(255, 255, 255, 0.08);
+  transition: all 0.3s ease;
+  padding: var(--space-3) var(--space-5);
+}
+.btn-neu:hover {
+  box-shadow:
+    4px 4px 10px rgba(0, 0, 0, 0.4),
+    -2px -2px 8px rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+.btn-neu-lg {
+  padding: var(--space-4) var(--space-7);
+  font-size: 1.05rem;
+  border-radius: 16px;
+}
+.btn-wa {
+  background: rgba(37, 211, 102, 0.25);
+  border: 1px solid rgba(37, 211, 102, 0.4);
+}
+.btn-wa:hover {
+  background: rgba(37, 211, 102, 0.35);
+  border-color: rgba(37, 211, 102, 0.6);
+}
+
+/* ---- Responsive: Mobile Stack ---- */
+@media (max-width: 768px) {
+  .hero-bento { padding: var(--space-7) 0 var(--space-6); }
+  .bento-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: var(--space-3);
+  }
+  .bento-main,
+  .bento-equipos,
+  .bento-acc,
+  .bento-stats,
+  .bento-cta {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .bento-main { padding: var(--space-6) var(--space-5); }
+  .bento-main h1 { font-size: clamp(1.8rem, 7vw, 2.4rem); }
+  .bento-stats strong { font-size: 1.8rem; }
+  .bento-equipos,
+  .bento-acc { padding: var(--space-5); }
+  .bento-equipos img { max-width: 120px; }
+}
+</style>
+
+<section class="hero-bento" id="inicio">
+  <div class="hero-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
   <div class="container">
-    <div class="trust-grid">
-      <div class="trust-item">
-        <div class="trust-icon">📍</div>
-        <div class="trust-text">
-          <strong>28 tiendas en 4 estados</strong>
-          <span>Jalisco · Colima · Michoacán · Sinaloa</span>
-        </div>
+    <div class="bento-grid">
+      <!-- Card 1: Hero Principal -->
+      <div class="bento-card bento-main">
+        <span class="hero-pre">Tecnología para todos</span>
+        <h1>Más piezas, mejor precio.<br><span class="accent">Así de sencillo.</span></h1>
+        <p>Agrega al carrito y el precio baja solo. Sin trámites, sin cuotas mínimas.</p>
+        <a class="btn-neu btn-neu-lg" href="./catalogos/accesorios/">Ver catálogo</a>
       </div>
-      <div class="trust-item">
-        <div class="trust-icon">★</div>
-        <div class="trust-text">
-          <strong>Distribuidor Autorizado Telcel</strong>
-          <span>Más de 10 años en la región</span>
-        </div>
+      <!-- Card 2: Equipos -->
+      <a class="bento-card bento-equipos" href="./catalogos/equipos/">
+        <img src="https://erppro.celucenter.com/personal/celucenter/bin/catalogos/archivos/cat_productos_IMAGEN_FRENTE_12724.png" alt="Equipos">
+        <span>Equipos</span>
+        <small>Celulares y tablets</small>
+      </a>
+      <!-- Card 3: Accesorios -->
+      <a class="bento-card bento-acc" href="./catalogos/accesorios/">
+        <span>Accesorios</span>
+        <small>Micas, cables, audio y más</small>
+      </a>
+      <!-- Card 4: Stats -->
+      <div class="bento-card bento-stats">
+        <strong>28</strong> tiendas<br>
+        <span>4 estados · Distribuidor Autorizado Telcel</span>
+      </div>
+      <!-- Card 5: WhatsApp CTA -->
+      <div class="bento-card bento-cta">
+        <strong>Te atendemos directo</strong>
+        <p>Sin call centers, sin esperas.</p>
+        <a class="btn-neu btn-wa" href="https://go.celulink.mx/web-inicio-cta" target="_blank" rel="noopener">WhatsApp Ventas</a>
       </div>
     </div>
   </div>
@@ -326,6 +588,23 @@
 <!-- ===== /FOOTER REDISEÑO 2026 ===== -->
 
 <!-- ===== /HEADER REDISEÑO 2026 ===== -->
+
+<!-- Parallax: mueve blobs a distintas velocidades al hacer scroll -->
+<script>
+(function(){
+  var b1 = document.querySelector('.blob-1');
+  var b2 = document.querySelector('.blob-2');
+  var b3 = document.querySelector('.blob-3');
+  if (!b1) return;
+  window.addEventListener('scroll', function(){
+    var y = window.scrollY;
+    b1.style.transform = 'translateY(' + (y * 0.3) + 'px)';
+    b2.style.transform = 'translateY(' + (y * 0.15) + 'px)';
+    b3.style.transform = 'translateY(' + (y * 0.05) + 'px)';
+  }, { passive: true });
+})();
+</script>
+
 <!-- P2: inyecta precios reales desde Apps Script en el escaparate -->
 <script>
 (function(){

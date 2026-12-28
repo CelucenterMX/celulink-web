@@ -25,6 +25,13 @@
   --color-texto-suave: #4A5568;
   --color-borde: #E2E8F0;
 
+  /* Paleta Bento Hero (morado/azul) */
+  --purple: #7C3AED;
+  --purple-dark: #5B21B6;
+  --blue-vivid: #2563EB;
+  --blue-deep: #1E40AF;
+  --grad-mesh: linear-gradient(135deg, #1a0533 0%, #1e1b4b 25%, #172554 50%, #0c1445 75%, #1a0533 100%);
+
   /* Gradientes */
   --grad-hero:    linear-gradient(135deg, #061a36 0%, #0B2545 45%, #00A5D4 100%);
   --grad-marca:   linear-gradient(135deg, #00A5D4 0%, #7AB800 100%);
