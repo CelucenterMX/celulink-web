@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bono gradual para vendedores - Retails CeluCenter</title>
+<style>
+:root{--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--bg:#f9fafb;--brand:#c8102e;--ok:#047857;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:1000px;margin:0 auto;padding:32px 20px 80px}
+header{border-bottom:3px solid var(--brand);padding-bottom:18px;margin-bottom:28px}
+h1{font-size:28px;margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:14px;margin:0}
+.badge{display:inline-block;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.04em;margin-bottom:14px}
+h2{font-size:19px;margin:36px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+p{margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 4px;background:var(--card)}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#f3f4f6;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:#374151}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:none}
+.neg{color:var(--brand);font-weight:600}
+.pos{color:var(--ok);font-weight:600}
+code{background:#f3f4f6;padding:2px 6px;border-radius:4px;font-size:13px}
+pre{background:#111827;color:#e5e7eb;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.5}
+ol,ul{margin:0 0 14px;padding-left:22px}
+li{margin-bottom:7px}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+a{color:var(--brand)}
+.note{background:#fffbeb;border-left:3px solid #f59e0b;padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="badge">MODO ANALISIS - PROPUESTA, NO APLICADA</div>
+<h1>Bono gradual para vendedores - 28 tiendas retail</h1>
+<p class="sub">Celucenter - Corte: 13 machotes mensuales del panel (dic-2025 a dic-2026) - jul-2026 excluido por estar roto en el panel - <strong>No se modifico ninguna formula, ningun cron ni ninguna automatizacion.</strong></p>
+</header>
+
+<h2>1. Como funciona hoy (verificado contra las formulas del panel)</h2>
+<div class="card">
+<pre>Utilidad bruta de la tienda   R8  = SUM(utilidad de cada venta)
+Costos de la tienda           R6  = Renta + Fijos + Salarios + Otros
+Balance                       R10 = R8 - R6
+
+Bono ADMINISTRACION           T10 = R10 x 20%      &lt;- 20% del balance
+Bono de CADA VENDEDOR         R13 = (utilidad del vendedor / R8) x R10 x 30%
+
+  -&gt; el 30% del balance se reparte entre los vendedores
+     en proporcion a la utilidad que cada uno genero
+
+Reparto del balance HOY:   VENDEDORES 30%  |  ADMINISTRACION 20%  |  EMPRESA 50%</pre>
+</div>
+
+<h2>2. Hallazgos</h2>
+<div class="card">
+<ol>
+<li><strong>El reparto no es en tercios.</strong> Es 30% vendedores / 20% administracion / 50% empresa.</li>
+<li><strong>Hoy se pagan bonos negativos.</strong> 90 de 626 bono-vendedor-mes salieron en negativo, por <strong>$179,928</strong>. Cuando la tienda esta en rojo, al vendedor se le <em>descuenta</em> dinero. El gradual lo corrige a $0.</li>
+<li>El panel reparte el bono entre vendedores por proporcionalidad de utilidad; si la tienda pierde, <strong>el castigo se reparte entre los vendedores que si vendieron</strong>.</li>
+<li>La nomina por tienda es plana en los 12 meses (no subio): 5,018 / 10,037 / 15,055 / 20,074.</li>
+</ol>
+</div>
+
+<h2>3. Agregado 12 meses (28 tiendas)</h2>
+<div class="card">
+<table>
+<thead><tr><th>Concepto</th><th class="num">HOY (30% plano)</th><th class="num">ESC1 gradual (sustituye)</th><th class="num">ESC2 gradual (adicional)</th><th class="num">Dif. ESC1</th><th class="num">Dif. ESC2</th></tr></thead>
+<tbody>
+<tr><td>Venta</td><td class="num">40,612,227</td><td class="num">40,612,227</td><td class="num">40,612,227</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td>Utilidad bruta</td><td class="num">16,077,463</td><td class="num">16,077,463</td><td class="num">16,077,463</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td>Costos</td><td class="num">8,871,071</td><td class="num">8,871,071</td><td class="num">8,871,071</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td>Balance</td><td class="num">7,206,392</td><td class="num">7,206,392</td><td class="num">7,206,392</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td>Bono a vendedores</td><td class="num">2,161,918</td><td class="num">1,871,867</td><td class="num">2,806,297</td><td class="num neg">-290,050</td><td class="num pos">+644,380</td></tr>
+<tr><td>Bono ADMINISTRACION (empresa financia)</td><td class="num">1,441,278</td><td class="num">1,441,278</td><td class="num">1,441,278</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td>Bono ADMINISTRACION (admin financia)</td><td class="num">1,441,278</td><td class="num">1,524,150</td><td class="num">1,257,170</td><td class="num pos">+82,871</td><td class="num neg">-184,109</td></tr>
+<tr><td>Residual EMPRESA</td><td class="num">3,603,196</td><td class="num">3,893,246</td><td class="num">2,958,816</td><td class="num pos">+290,050</td><td class="num neg">-644,380</td></tr>
+</tbody></table>
+<p style="margin-top:12px;font-size:13px;color:var(--muted)"><strong>ESC1</strong> = el gradual <em>sustituye</em> el 30% plano. <strong>ESC2</strong> = el gradual se <em>suma</em> al 30% (el bono crece en el tramo superior y se paga $0 cuando la tienda esta en rojo).</p>
+</div>
+
+<h2>4. Las tres preguntas que se pidieron (con ventas iguales)</h2>
+<div class="card">
+<table>
+<thead><tr><th>Pregunta</th><th>Respuesta</th><th class="num">Monto</th></tr></thead>
+<tbody>
+<tr><td>Quien absorbe el aumento de nomina (bono a vendedores)?</td><td>Si el extra lo financia la <strong>EMPRESA</strong> (ESC2): nadie de operacion pierde. La empresa absorbe el 100%.</td><td class="num pos">+644,380</td></tr>
+<tr><td>Si lo financia ADMINISTRACION, quien absorbe?</td><td>La propia administracion. Su bono cae y el margen tiene que crecer para compensar.</td><td class="num neg">-197,518</td></tr>
+<tr><td>Cuanto cambia el bono de ADMINISTRACION?</td><td>Financiado por empresa: $0 (queda en 20% del balance, $1,441,278). Financiado por admin: cae $197,518 (12 meses).</td><td class="num">-</td></tr>
+<tr><td>Cuanto tendria que crecer el margen para que admin cobre lo mismo?</td><td>ESC2 con admin financiando: de <strong>39.59% a 42.45%</strong> (+2.86 puntos porcentuales) con las mismas ventas.</td><td class="num">+2.86 pp</td></tr>
+<tr><td>Alternativa: cuanta venta extra hace falta con el margen actual?</td><td>$526,414 en 12 meses (0.51% de la venta actual). Split mensual: ~$43,868/mes.</td><td class="num">+526,414</td></tr>
+<tr><td>ESC1 (sustitucion): quien absorbe?</td><td><strong>Nadie:</strong> el bono a vendedores BAJA $290,050 (se acabaron los bonos negativos) y la empresa gana $290,050.</td><td class="num neg">-290,050</td></tr>
+</tbody></table>
+</div>
+
+<h2>5. Recomendacion (decision pendiente)</h2>
+<div class="card">
+<ol>
+<li><strong>Empezar por ESC1 (sustitucion)</strong> con los tramos 10% / 20% / 30% sobre el balance positivo. Elimina los bonos negativos (hoy $179,928 en 12 meses) sin costo para administracion ni para la empresa.</li>
+<li><strong>ESC2 (adicional)</strong> solo si de verdad se quiere un EXTRA por vender mas: ahi si hay que decidir quien lo financia. La opcion que no toca a administracion es que lo absorba la empresa.</li>
+<li>Las metas de la hoja <strong>Metas por tienda</strong> son editables: cambia el monto y el resto se recalcula.</li>
+<li>Las metas se calibraron con definicion <strong>D2</strong>: meta x 1.20 / BE x 1.10 (alcance mediano 27% de los meses).</li>
+</ol>
+<div class="note"><strong>Pendiente:</strong> no hay datos de julio-2026. Ese machote esta roto en el panel. Hay que reconstruirlo antes de cerrar el ano.</div>
+</div>
+
+<h2>6. Mes a mes (agregado de las 28 tiendas)</h2>
+<div class="card">
+<table id="tabla-meses">
+<thead><tr><th>Mes</th><th class="num">Venta</th><th class="num">Utilidad bruta</th><th class="num">Balance</th><th class="num">Tickets</th></tr></thead>
+<tbody></tbody>
+</table>
+<p style="margin-top:10px;font-size:13px;color:var(--muted)">dic-2026 es mes en curso (1 al 27). jul-2026 no aparece: machote roto, excluido del corte.</p>
+</div>
+
+<footer>
+Generado por MeduzAI desde el ERP y los machotes del panel de comisiones.<br>
+Estado: <strong>modo analisis</strong> - propuesta para decision, sin cambios aplicados al esquema de comisiones.<br>
+Archivos de trabajo: <code>1_Analisis_Bono_Gradual_Retails.xlsx</code> (6 hojas con formulas vivas), <code>2_Metas_por_Tienda.csv</code>, <code>3_Detalle_Mensual_por_Tienda.csv</code>, <code>5_Datos_Brutos_Machotes.csv</code>, <code>6_Datos_Brutos_Vendedores.csv</code>.
+</footer>
+</div>
+
+<script>
+const MESES = [{"mes": "2025-12", "venta": 3949731, "util": 1589425, "balance": 724881, "tickets": 6592}, {"mes": "2026-01", "venta": 3231962, "util": 1325940, "balance": 727067, "tickets": 6300}, {"mes": "2026-02", "venta": 2823695, "util": 1035627, "balance": 684071, "tickets": 5466}, {"mes": "2026-03", "venta": 3157467, "util": 1220008, "balance": 756023, "tickets": 6782}, {"mes": "2026-04", "venta": 3034381, "util": 1305638, "balance": 742671, "tickets": 5874}, {"mes": "2026-05", "venta": 3707521, "util": 1483979, "balance": 767225, "tickets": 7113}, {"mes": "2026-06", "venta": 3876413, "util": 1483898, "balance": 769555, "tickets": 8188}, {"mes": "2026-08", "venta": 4099434, "util": 1661036, "balance": 714004, "tickets": 7522}, {"mes": "2026-09", "venta": 3532802, "util": 1485517, "balance": 728410, "tickets": 7269}, {"mes": "2026-10", "venta": 4028971, "util": 1516651, "balance": 747284, "tickets": 5425}, {"mes": "2026-11", "venta": 3468053, "util": 1320585, "balance": 767345, "tickets": 4114}, {"mes": "2026-12", "venta": 1701797, "util": 649158, "balance": 742536, "tickets": 2109}];
+const tbody = document.querySelector("#tabla-meses tbody");
+for (const m of MESES) {
+  const tr = document.createElement("tr");
+  const nf = n => "$" + Math.round(n).toLocaleString("es-MX");
+  tr.innerHTML = "<td>" + m.mes + "</td><td class='num'>" + nf(m.venta) + "</td><td class='num'>" + nf(m.util) + "</td><td class='num'>" + nf(m.balance) + "</td><td class='num'>" + m.tickets.toLocaleString("es-MX") + "</td>";
+  tbody.appendChild(tr);
+}
+</script>
+</body>
+</html>
