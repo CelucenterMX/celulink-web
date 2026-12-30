@@ -82,43 +82,30 @@
             display: inline-block;
         }
 
-        .btn-pdf-premium {
+        .btn-pdf-reyes {
             display: flex;
             align-items: center;
             gap: 8px;
             padding: 10px 20px;
-            background: #0B2545;
-            color: #fff;
-            border: 1px solid rgba(255,255,255,0.2);
+            background: #0D1633;
+            color: #FFC963;
+            border: 1px solid #FFC963;
             border-radius: 10px;
             font-size: 14px;
             font-weight: 600;
-            cursor: pointer;
             font-family: 'Poppins', sans-serif;
             transition: all 0.2s;
             white-space: nowrap;
             text-decoration: none;
         }
-        .btn-pdf-premium:hover { background: #0d2f56; border-color: rgba(255,255,255,0.35); }
+        .btn-pdf-reyes:hover { background: #FFC963; color: #0D1633; }
+        .pdf-corto { display: none; }
+        @media (max-width: 900px) {
+            .pdf-largo { display: none; }
+            .pdf-corto { display: inline; }
+        }
 
-        .btn-pdf-navidad {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 20px;
-            background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
-            color: #fff;
-            border: 1px solid rgba(255,255,255,0.25);
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            font-family: 'Poppins', sans-serif;
-            transition: all 0.2s;
-            white-space: nowrap;
-            text-decoration: none;
-        }
-        .btn-pdf-navidad:hover { background: linear-gradient(135deg, #991b1b 0%, #b91c1c 100%); border-color: rgba(255,255,255,0.4); }
+        @media (max-width: 420px) { .product-count-badge { display: none; } }
 
         /* ===== FILTER BAR ===== */
         .filter-bar {
@@ -478,10 +465,9 @@
             .header-logo img { height: 34px; }
             .btn-home { display: none; }
             .product-count-badge { font-size: 11px; padding: 5px 10px; }
-            .btn-pdf-premium { padding: 8px 14px; font-size: 12px; gap: 4px; }
-            .btn-pdf-premium svg { width: 14px; height: 14px; }
-            .btn-pdf-navidad { padding: 8px 14px; font-size: 12px; gap: 4px; }
-            .btn-pdf-navidad svg { width: 14px; height: 14px; }
+            .btn-pdf-reyes { padding: 8px 12px; font-size: 12px; gap: 4px; }
+            .btn-pdf-reyes svg { width: 14px; height: 14px; }
+            .header-right { gap: 8px; }
             .filter-bar { padding: 10px 12px; }
             .pill { padding: 5px 12px; font-size: 11px; }
             .content { padding: 16px 10px 60px; }
@@ -525,13 +511,10 @@
                 <span class="dot"></span>
                 <span id="productCountText">Cargando...</span>
             </span>
-            <a href="/catalogos/digital/CeluLink-Catalogo-Navidad-2026-Premium.pdf" download class="btn-pdf-premium">
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                Navidad Premium
-            </a>
-            <a href="/catalogos/digital/CeluLink-Catalogo-Navidad-2026.pdf" download class="btn-pdf-navidad">
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                Navidad Festivo
+            <a href="https://drive.google.com/uc?export=download&amp;id=1yIqI_sEYXvITUSmFlFgHmX0-piQpOwoT" class="btn-pdf-reyes" aria-label="Descargar catálogo Año Nuevo y Día de Reyes 2027 en PDF">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span class="pdf-largo">Descargar catálogo · Año Nuevo y Día de Reyes 2027</span>
+                <span class="pdf-corto">PDF Reyes 2027</span>
             </a>
         </div>
     </header>
