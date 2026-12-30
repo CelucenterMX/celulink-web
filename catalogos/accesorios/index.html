@@ -1643,7 +1643,9 @@
       }
       .acc-bcard-main h1 { font-size: 1.3rem; }
       .acc-bcard-ship, .acc-bcard-cat { padding: 14px; }
-      .acc-bcard-cat { grid-column: auto; }
+      .acc-bcard-main, .acc-bcard-ship, .acc-bcard-cat { grid-column: auto; grid-row: auto; }
+      .acc-bcard-cat { flex-flow: row wrap; }
+      .acc-bcard-cat strong, .acc-bcard-cat small { flex-basis: 100%; }
       .acc-hero-nav-links a { font-size: 0.78rem; padding: 5px 10px; }
     }
     @media (max-width: 480px) {
