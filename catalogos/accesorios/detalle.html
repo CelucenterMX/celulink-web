@@ -1028,7 +1028,7 @@
         const GITHUB_FALLBACK = '/assets/accesorios/';
         const IMG_EXTENSIONS = ['.jpg', '.png', '.webp', '.jpeg'];
         const IMG_BASES = [GITHUB_FALLBACK, PHOTO_BASE_URL];
-        const WHATSAPP_PEDIDO_NUMERO = '5213413300001';
+        const WHATSAPP_PEDIDO_NUMERO = '523349364151';
 
         function tryNextImage(img) {
             if (!img.dataset.attempts) img.dataset.attempts = '0';
@@ -1478,7 +1478,7 @@
             if (product.existencias <= 0) {
                 const whatsMsg = encodeURIComponent(`Hola, me interesa el producto ${product.codigo} - ${product.nombre} (agotado)`);
                 container.innerHTML = `<button class="btn-add-cart" disabled style="background:#BDBDBD;cursor:not-allowed;opacity:0.7;">Sin existencias</button>
-                    <a href="https://wa.me/523413300001?text=${whatsMsg}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:#25D366;text-decoration:none;font-weight:600;">Consultar disponibilidad por WhatsApp →</a>`;
+                    <a href="https://wa.me/523349364151?text=${whatsMsg}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:#25D366;text-decoration:none;font-weight:600;">Consultar disponibilidad por WhatsApp →</a>`;
                 return;
             }
 
@@ -1514,7 +1514,7 @@
             ` : '';
 
             const whatsMsg = encodeURIComponent(`Hola, me interesa el producto ${product.codigo} - ${product.nombre}`);
-            const whatsBtn = `<a href="https://wa.me/523413300001?text=${whatsMsg}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;color:#25D366;text-decoration:none;font-weight:600;">💬 Preguntar por WhatsApp</a>`;
+            const whatsBtn = `<a href="https://wa.me/523349364151?text=${whatsMsg}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;color:#25D366;text-decoration:none;font-weight:600;">💬 Preguntar por WhatsApp</a>`;
 
             container.innerHTML = `<div class="detail-tier-btns">${tiersHtml}</div>${controlsHtml}${whatsBtn}`;
         }
@@ -1697,7 +1697,7 @@
                 const diamLine = (diamFmt && diamNum < pubNum) ? `<div style="font-size:14px;color:#64748b;margin-top:6px;">5+ pzas: <strong style="color:#00A5D4;font-weight:700;">${diamFmt}</strong></div>` : '';
                 pricingHtml = `<div class="detail-price-tag"><span class="detail-price-label" style="font-size:11px;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:0.8px;">PRECIO PÚBLICO</span><span class="detail-price-value" style="font-size:2rem;font-weight:900;color:#0B2545;">${pubFmt}</span>${diamLine}</div>`;
             } else {
-                pricingHtml = '<div class="detail-price-register">Cotiza por WhatsApp al <a href="https://go.celulink.mx/web-det-cotiza" target="_blank" rel="noopener">+52 341 330 0001</a></div>';
+                pricingHtml = '<div class="detail-price-register">Cotiza por WhatsApp al <a href="https://go.celulink.mx/web-det-cotiza" target="_blank" rel="noopener">+52 33 4936 4151</a></div>';
             }
 
             _carouselCurrent = 0;

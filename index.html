@@ -120,6 +120,24 @@
   justify-content: center;
   padding: var(--space-8) var(--space-7);
 }
+/* Dos fotos apiladas a la derecha, detrás del texto */
+.bento-main-foto {
+  position: absolute;
+  right: 0;
+  height: 50%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  opacity: 0.32;
+  pointer-events: none;
+  /* degradado lateral + recorte del texto que trae la foto arriba a la izquierda */
+  -webkit-mask-image: linear-gradient(to right, transparent 22%, #000 58%), radial-gradient(ellipse 62% 56% at 0% 15%, transparent 80%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 22%, #000 58%), radial-gradient(ellipse 62% 56% at 0% 15%, transparent 80%, #000 100%);
+  mask-composite: intersect;
+}
+.bento-main-foto.foto-arriba { top: 0; }
+.bento-main-foto.foto-abajo { bottom: 0; }
+.bento-main > :not(.bento-main-foto) { position: relative; z-index: 1; }
 .bento-main .hero-pre {
   display: inline-flex;
   align-items: center;
@@ -194,15 +212,29 @@
   grid-column: 3;
   grid-row: 2;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
-  text-align: center;
+  gap: var(--space-5);
+  text-align: left;
   color: white;
   text-decoration: none;
   background: rgba(124, 58, 237, 0.15);
   border-color: rgba(124, 58, 237, 0.3);
+  padding: var(--space-4) var(--space-5);
+}
+.bento-acc img {
+  height: 190px;
+  width: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.4));
+  transition: transform 0.4s ease;
+}
+.bento-acc:hover img { transform: scale(1.06) rotate(-2deg); }
+.bento-acc-texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 .bento-acc:hover { border-color: rgba(124, 58, 237, 0.5); }
 .bento-acc span {
@@ -215,34 +247,9 @@
   opacity: 0.7;
 }
 
-/* Card 4: Stats — col 1, row 3 */
-.bento-stats {
-  grid-column: 1;
-  grid-row: 3;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: var(--space-1);
-}
-.bento-stats strong {
-  font-family: var(--font-display);
-  font-size: 2.4rem;
-  font-weight: 900;
-  background: linear-gradient(135deg, var(--purple) 0%, #06b6d4 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  line-height: 1;
-}
-.bento-stats span {
-  font-size: 0.85rem;
-  opacity: 0.75;
-  margin-top: var(--space-1);
-}
-
-/* Card 5: WhatsApp CTA — col 2-3, row 3 */
+/* Card 4: WhatsApp CTA — todo el ancho, row 3 */
 .bento-cta {
-  grid-column: 2 / 4;
+  grid-column: 1 / 4;
   grid-row: 3;
   display: flex;
   flex-direction: column;
@@ -301,6 +308,15 @@
   border-color: rgba(37, 211, 102, 0.6);
 }
 
+/* Tarjeta Accesorios: en tablet la columna es angosta, foto arriba y texto abajo */
+@media (min-width: 769px) and (max-width: 1150px) {
+  .bento-acc { flex-direction: column; text-align: center; gap: var(--space-3); }
+}
+@media (max-width: 420px) {
+  .bento-acc { gap: var(--space-4); }
+  .bento-acc img { height: 140px; }
+}
+
 /* ---- Responsive: Mobile Stack ---- */
 @media (max-width: 768px) {
   .hero-bento { padding: var(--space-7) 0 var(--space-6); }
@@ -312,14 +328,12 @@
   .bento-main,
   .bento-equipos,
   .bento-acc,
-  .bento-stats,
   .bento-cta {
     grid-column: 1;
     grid-row: auto;
   }
   .bento-main { padding: var(--space-6) var(--space-5); }
   .bento-main h1 { font-size: clamp(1.8rem, 7vw, 2.4rem); }
-  .bento-stats strong { font-size: 1.8rem; }
   .bento-equipos,
   .bento-acc { padding: var(--space-5); }
   .bento-equipos img { max-width: 120px; }
@@ -336,7 +350,8 @@
     <div class="bento-grid">
       <!-- Card 1: Hero Principal — Accesorios -->
       <div class="bento-card bento-main" style="position:relative;overflow:hidden;">
-        <img src="./assets/accesorios/BOCINA ALEXE PRO MAX 15X.png" alt="Accesorios Celucenter" style="position:absolute;right:-40px;bottom:-20px;width:340px;opacity:0.18;pointer-events:none;filter:blur(1px);">
+        <img class="bento-main-foto foto-arriba" src="./assets/accesorios/AUT250.png" alt="">
+        <img class="bento-main-foto foto-abajo" src="./assets/accesorios/AUSDX128GUICL10A.png" alt="">
         <span class="hero-pre">Accesorios al mayoreo</span>
         <h1>Más piezas, mejor precio.<br><span class="accent">Así de sencillo.</span></h1>
         <p>Micas, cables, cargadores, audio y más. Agrega al carrito y el precio baja solo.</p>
@@ -344,25 +359,22 @@
       </div>
       <!-- Card 2: Equipos -->
       <a class="bento-card bento-equipos" href="./catalogos/equipos/">
-        <img src="https://erppro.celucenter.com/personal/celucenter/bin/catalogos/archivos/cat_productos_IMAGEN_FRENTE_12724.png" alt="Equipos">
+        <img src="./assets/equipos/iphone-11-rojo.png" alt="iPhone 11 rojo, parte trasera">
         <span>Equipos</span>
         <small>Celulares y tablets</small>
       </a>
       <!-- Card 3: Accesorios — Acceso rápido -->
       <a class="bento-card bento-acc" href="./catalogos/accesorios/">
-        <img src="./assets/accesorios/BOC062.png" alt="Bocina" style="width:80px;height:80px;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,0,0,0.3));margin-bottom:4px;">
-        <span>Accesorios</span>
-        <small>Micas, cables, audio y más</small>
+        <img src="./assets/accesorios/PL-19-recorte.png" alt="Mini batería MagSafe PL-19">
+        <div class="bento-acc-texto">
+          <span>Accesorios</span>
+          <small>Micas, cables, audio y más</small>
+        </div>
       </a>
-      <!-- Card 4: Stats -->
-      <div class="bento-card bento-stats">
-        <strong>28</strong> tiendas<br>
-        <span>4 estados · Distribuidor Autorizado Telcel</span>
-      </div>
-      <!-- Card 5: WhatsApp CTA -->
+      <!-- Card 4: WhatsApp CTA -->
       <div class="bento-card bento-cta">
         <strong>Te atendemos directo</strong>
-        <p>Sin call centers, sin esperas.</p>
+        <p>Sandra Anaya, Agente especializado de Ventas.</p>
         <a class="btn-neu btn-wa" href="https://go.celulink.mx/web-inicio-cta" target="_blank" rel="noopener">WhatsApp Ventas</a>
       </div>
     </div>
@@ -534,12 +546,12 @@
     <span class="section-eyebrow">¿Necesitas ayuda?</span>
     <h2 class="section-title" style="margin-bottom:var(--space-4);">Te atendemos en WhatsApp — directo, sin rodeos.</h2>
     <p class="section-sub" style="margin-bottom:var(--space-6);">
-      Más de 28 tiendas en occidente de México. Conoce a tu gerente y resuelve
-      cualquier duda sin pasar por call centers.
+      Te atiende <strong>Sandra Anaya</strong>, Agente especializado de Ventas.
+      Resuelve cualquier duda sin pasar por call centers.
     </p>
     <div style="display:flex;gap:var(--space-3);justify-content:center;flex-wrap:wrap;">
-      <a class="clk-btn clk-btn-wa clk-btn-lg" href="https://go.celulink.mx/web-inicio-cta" target="_blank" rel="noopener">💬 WhatsApp Ventas · 341 330 0001</a>
-      <a class="clk-btn clk-btn-dark clk-btn-lg" href="tel:+523414386105">📞 Atención directa · 341 438 6105</a>
+      <a class="clk-btn clk-btn-wa clk-btn-lg" href="https://go.celulink.mx/web-inicio-cta" target="_blank" rel="noopener">💬 WhatsApp Ventas · 33 4936 4151</a>
+      <a class="clk-btn clk-btn-dark clk-btn-lg" href="tel:+523349364151">📞 Llamar · 33 4936 4151</a>
       <a class="clk-btn clk-btn-ghost clk-btn-lg" href="mailto:ventas@celulink.mx">✉️ Email</a>
     </div>
   </div>
@@ -576,8 +588,9 @@
       <div>
         <h4>Contacto</h4>
         <ul>
+          <li>Sandra Anaya · Agente especializado de Ventas</li>
           <li><a href="https://go.celulink.mx/web-inicio-cta" target="_blank" rel="noopener">WhatsApp ventas</a></li>
-          <li><a href="tel:+523414386105">341 438 6105</a></li>
+          <li><a href="tel:+523349364151">33 4936 4151</a></li>
           <li><a href="mailto:ventas@celulink.mx">ventas@celulink.mx</a></li>
         </ul>
       </div>
