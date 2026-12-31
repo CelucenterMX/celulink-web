@@ -529,7 +529,7 @@
     <!-- INFO BANNER -->
     <div class="info-banner" id="infoBanner">
         <span class="info-banner-icon">💎</span>
-        <span><strong>5+ piezas de cualquier accesorio</strong> = mejor precio en todo tu pedido. Puedes mezclar productos.</span>
+        <span><strong>5+ piezas de cualquier artículo</strong> del catálogo = precio Diamante en todo tu pedido. Puedes combinar artículos. No incluye envío.</span>
         <button class="info-banner-close" onclick="this.parentElement.style.display='none'" aria-label="Cerrar">&times;</button>
     </div>
 
@@ -711,7 +711,7 @@ function buildProductCard(p) {
     const priceHtml = pubFmt
         ? `<div class="price-eyebrow">PRECIO PÚBLICO</div>
            <div class="price-public">${pubFmt}</div>
-           ${diamFmt && diamFmt !== pubFmt ? `<div class="price-plus">5+ pzas: <strong>${diamFmt}</strong></div>` : ''}`
+           ${diamFmt && diamFmt !== pubFmt ? `<div class="price-plus">5+ pzas combinadas: <strong>${diamFmt}</strong></div>` : ''}`
         : '<div class="price-public" style="color:#94a3b8;font-size:13px">Sin precio</div>';
 
     const detailUrl = '/catalogos/accesorios/detalle.html#' + encodeURIComponent(code);

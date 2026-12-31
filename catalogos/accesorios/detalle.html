@@ -1237,9 +1237,9 @@
         function refreshEscaleraActive() {}
 
         // Lista activa: 5+ pzas → Diamante (listaM), menos → Precio Público
-        function getProductLista(codigo) {
-            const qty = cart[codigo] ? cart[codigo].qty : 0;
-            return qty >= PIEZAS_DIAMANTE ? 'M' : 'pub';
+        // Cuentan todas las piezas del carrito, aunque sean de artículos distintos
+        function getProductLista() {
+            return getCartItemCount() >= PIEZAS_DIAMANTE ? 'M' : 'pub';
         }
 
         function getProductPriceForCart(product, codigo) {
@@ -1304,8 +1304,7 @@
             saveCart();
             refreshCartBar();
 
-            const code = getProductCodeFromHash();
-            if (code) refreshDetailCartUI(code);
+            refreshDetailCartUI();
             renderCart();
         }
 
@@ -1351,7 +1350,10 @@
                 return;
             }
 
-            listaBadge.textContent = 'Precio por volumen de cada producto';
+            const faltan = PIEZAS_DIAMANTE - getCartItemCount();
+            listaBadge.textContent = faltan > 0
+                ? `Agrega ${faltan} pieza${faltan > 1 ? 's' : ''} de cualquier artículo y obtén precio Diamante`
+                : '💎 Precio Diamante en todo tu pedido';
             listaBadge.className = 'cart-lista-badge';
 
             let html = '';
@@ -1393,7 +1395,8 @@
             document.getElementById('cartSummaryTotal').textContent = formatMXN(getCartTotal());
             document.getElementById('btnWhatsAppOrder').disabled = false;
 
-            hint.style.display = 'none';
+            hint.style.display = 'block';
+            hint.textContent = getCartTotal() >= UMBRAL_ENVIO ? '✈️ ¡ENVÍO INCLUIDO en este pedido!' : 'El precio no incluye envío';
         }
 
         async function savePedidoToSheet(items) {
@@ -1433,7 +1436,7 @@
             });
             msg += '━━━━━━━━━━━━━━━━━\n';
             msg += '💰 *Total: ' + formatMXN(getCartTotal()) + '*\n';
-            msg += '📋 Precios por volumen (por producto)\n';
+            msg += getProductLista() === 'M' ? '💎 Precio Diamante (5+ piezas combinadas)\n' : '📋 Precio público\n';
             msg += '📦 ' + getCartItemCount() + ' pieza(s)\n';
 
             msg += '\n_(Pedido desde catálogo web)_';
@@ -1458,12 +1461,13 @@
             return decodeURIComponent(code) || null;
         }
 
-        function refreshDetailCartUI(codigo) {
+        function refreshDetailCartUI() {
             const container = document.getElementById('detailCartActions');
             if (!container) return;
             const currentCode = container.getAttribute('data-codigo');
-            if (currentCode !== codigo) return;
-            renderDetailCartActions(codigo);
+            // Cualquier cambio del carrito puede mover el nivel de precio de esta ficha
+            if (!currentCode) return;
+            renderDetailCartActions(currentCode);
             refreshEscaleraActive();
         }
 
@@ -1490,7 +1494,7 @@
                 { key: 'pub', label: '1-4 pzas', range: 'Precio Público', minQty: 1, price: pub },
             ];
             if (diam && diam < pub) {
-                tiers.push({ key: 'M', label: '5+ pzas', range: 'Precio Diamante', minQty: 5, price: diam });
+                tiers.push({ key: 'M', label: '5+ pzas combinadas', range: 'Precio Diamante', minQty: 5, price: diam });
             }
 
             const tiersHtml = tiers.map(t => {
@@ -1694,7 +1698,7 @@
             const pubFmt = pubNum ? formatMXN(pubNum) : null;
             const diamFmt = diamNum ? formatMXN(diamNum) : null;
             if (pubFmt) {
-                const diamLine = (diamFmt && diamNum < pubNum) ? `<div style="font-size:14px;color:#64748b;margin-top:6px;">5+ pzas: <strong style="color:#00A5D4;font-weight:700;">${diamFmt}</strong></div>` : '';
+                const diamLine = (diamFmt && diamNum < pubNum) ? `<div style="font-size:14px;color:#64748b;margin-top:6px;">5+ pzas combinadas: <strong style="color:#00A5D4;font-weight:700;">${diamFmt}</strong></div>` : '';
                 pricingHtml = `<div class="detail-price-tag"><span class="detail-price-label" style="font-size:11px;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:0.8px;">PRECIO PÚBLICO</span><span class="detail-price-value" style="font-size:2rem;font-weight:900;color:#0B2545;">${pubFmt}</span>${diamLine}</div>`;
             } else {
                 pricingHtml = '<div class="detail-price-register">Cotiza por WhatsApp al <a href="https://go.celulink.mx/web-det-cotiza" target="_blank" rel="noopener">+52 33 4936 4151</a></div>';
