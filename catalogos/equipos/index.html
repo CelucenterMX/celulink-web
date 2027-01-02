@@ -92,63 +92,68 @@
   .form-message.error { background: #ffebee; color: #c62828; display: block; }
   .form-message.success { background: #e8f5e9; color: #2e7d32; display: block; }
 
-  /* ===== FILTERS ===== */
+  /* ===== FILTERS (inside header) ===== */
   .filters {
-    background: white;
-    padding: 16px 32px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+    background: rgba(0, 0, 0, 0.15);
+    padding: 14px 0 16px;
+    margin-top: 16px;
+    border-radius: 12px;
   }
   .search {
     width: 100%;
     padding: 10px 16px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
+    border: none;
+    border-radius: 10px;
     font-size: 14px;
-    margin-bottom: 12px;
-    outline: none;
-  }
-  .search:focus { border-color: #1e3c72; }
-
-  .filters-sub {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    align-items: center;
     margin-bottom: 10px;
-  }
-  .filters-sub select, .filters-sub input[type="number"] {
-    padding: 6px 10px;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    font-size: 12px;
-    background: #fff;
     outline: none;
+    background: rgba(0, 0, 0, 0.35);
+    color: white;
+    transition: background 0.2s;
   }
-  .filters-sub input[type="number"] { width: 90px; }
-  .filters-sub label { font-size: 11px; color: #888; }
+  .search::placeholder { color: rgba(255, 255, 255, 0.7); }
+  .search:focus { background: rgba(0, 0, 0, 0.5); }
 
-  .filter-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .filter-row select {
-    flex: 1; min-width: 180px; padding: 8px 12px;
-    border: 1px solid #ddd; border-radius: 8px;
-    font-size: 13px; background: white; color: #333;
-    cursor: pointer; appearance: auto;
+  .filters-bar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
   }
-  .filter-row select:focus { outline: none; border-color: #1e3c72; }
-  .filter-btn {
-    padding: 6px 14px;
-    border: 1px solid #ddd;
-    background: white;
-    border-radius: 16px;
-    cursor: pointer;
+  .filters-bar select, .filters-bar input[type="number"] {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 8px;
     font-size: 12px;
+    background: rgba(0, 0, 0, 0.35);
+    color: white;
+    outline: none;
+    transition: background 0.2s;
+  }
+  .filters-bar select option { color: #333; background: white; }
+  .filters-bar select:focus, .filters-bar input[type="number"]:focus {
+    background: rgba(0, 0, 0, 0.5);
+  }
+  .filters-bar input[type="number"]::placeholder { color: rgba(255, 255, 255, 0.6); }
+  .filters-bar select { max-width: 200px; cursor: pointer; }
+  .filters-bar input[type="number"] { width: 80px; }
+
+  .filter-btn {
+    padding: 7px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
     transition: all .2s;
     white-space: nowrap;
   }
-  .filter-btn:hover { background: #f0f0f0; }
-  .filter-btn.active { background: #1e3c72; color: white; border-color: #1e3c72; }
-  .result-count { font-size: 12px; color: #888; margin-top: 8px; }
-  .result-count strong { color: #1e3c72; font-size: 14px; }
+  .filter-btn:hover { background: rgba(255, 255, 255, 0.2); }
+  .filter-btn.active { background: rgba(255, 255, 255, 0.95); color: #1e3c72; border-color: transparent; }
+  .result-count { font-size: 12px; color: rgba(255, 255, 255, 0.7); margin-left: auto; white-space: nowrap; }
+  .result-count strong { color: white; font-size: 13px; }
 
   /* ===== GRID (Hermes style) ===== */
   .grid {
@@ -431,7 +436,11 @@
   @media (max-width: 768px) {
     .app-header { padding: 14px 16px; }
     .app-header .left h1 { font-size: 18px; }
-    .filters { padding: 12px 16px; }
+    .filters { padding: 10px 16px; }
+    .filters-bar { gap: 6px; }
+    .filters-bar select { max-width: 140px; font-size: 11px; }
+    .filters-bar input[type="number"] { width: 65px; font-size: 11px; }
+    .search { padding: 8px 12px; font-size: 13px; margin-bottom: 8px; }
     .grid { padding: 12px 16px; gap: 12px; grid-template-columns: repeat(2, 1fr); }
     .cart-modal-content { max-width: 100%; }
     .user-name-badge { display: none; }
@@ -578,6 +587,27 @@
       <a class="clk-btn" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.3);" href="https://go.celulink.mx/web-eq-mayoreo" target="_blank" rel="noopener">💬 Precio especial</a>
     </div>
   </div>
+  <!-- FILTERS (inside header) -->
+  <div class="filters">
+    <div class="clk-container">
+      <input type="text" class="search" id="searchInput" placeholder="🔍 Buscar por nombre o código..." oninput="applyFilters()">
+      <div class="filters-bar">
+          <select id="marcaSelect" onchange="selectMarca(this.value)">
+              <option value="">Todas las marcas</option>
+          </select>
+          <select id="ordenFilter" onchange="applyFilters()">
+              <option value="nombre">Nombre</option>
+              <option value="precio-asc">Precio ↑</option>
+              <option value="precio-desc">Precio ↓</option>
+              <option value="stock-desc">Stock ↓</option>
+          </select>
+          <input type="number" id="precioMin" placeholder="$ Mín" oninput="applyFilters()">
+          <input type="number" id="precioMax" placeholder="$ Máx" oninput="applyFilters()">
+          <button class="filter-btn" id="btnAgotados" data-special="agotados" onclick="toggleAgotados()">Agotados <span id="agotadosCount">0</span></button>
+          <span class="result-count"><strong id="resultCount">0</strong> productos</span>
+      </div>
+    </div>
+  </div>
 </section>
 <script>
 // Espejo de los badges de usuario en el header nuevo
@@ -609,31 +639,7 @@
 })();
 </script>
 
-<!-- FILTERS -->
-<div class="filters">
-    <input type="text" class="search" id="searchInput" placeholder="🔍 Buscar por nombre o código..." oninput="applyFilters()">
-
-    <div class="filters-sub">
-        <label>Precio:</label>
-        <input type="number" id="precioMin" placeholder="Mín" oninput="applyFilters()">
-        <input type="number" id="precioMax" placeholder="Máx" oninput="applyFilters()">
-        <label>Ordenar:</label>
-        <select id="ordenFilter" onchange="applyFilters()">
-            <option value="nombre">Nombre</option>
-            <option value="precio-asc">Precio ↑</option>
-            <option value="precio-desc">Precio ↓</option>
-            <option value="stock-desc">Stock ↓</option>
-        </select>
-    </div>
-
-    <div class="filter-row">
-        <select id="marcaSelect" onchange="selectMarca(this.value)">
-            <option value="">TODAS LAS MARCAS</option>
-        </select>
-        <button class="filter-btn" id="btnAgotados" data-special="agotados" onclick="toggleAgotados()">AGOTADO (<span id="agotadosCount">0</span>)</button>
-    </div>
-    <div class="result-count">Mostrando <strong id="resultCount">0</strong> productos</div>
-</div>
+<!-- filters moved inside clk-catalog-header -->
 
 <!-- PRODUCTS GRID -->
 <div class="grid" id="productsGrid">
@@ -883,7 +889,7 @@ function applyFilters() {
     filteredProducts = allProducts.filter(p => {
         if (selectedMarca && p._marca !== selectedMarca) return false;
         if (search && !(p.producto + ' ' + p.codigo).toLowerCase().includes(search)) return false;
-        if (!showAgotados && p.existencias <= 0) return false;
+        if (!showAgotados && (!p.existencias || p.existencias <= 0)) return false;
         const price = getPrice(p);
         if (!isNaN(pMin) && (price === null || price < pMin)) return false;
         if (!isNaN(pMax) && (price === null || price > pMax)) return false;
@@ -897,7 +903,12 @@ function applyFilters() {
         return (a.producto || '').localeCompare(b.producto || '');
     });
 
-    document.getElementById('agotadosCount').textContent = allProducts.filter(p => p.existencias <= 0).length;
+    // Push products without photos to the bottom (preserve sort order within each group)
+    const withPhoto = filteredProducts.filter(p => getProductImage(p.codigo));
+    const withoutPhoto = filteredProducts.filter(p => !getProductImage(p.codigo));
+    filteredProducts = [...withPhoto, ...withoutPhoto];
+
+    document.getElementById('agotadosCount').textContent = allProducts.filter(p => !p.existencias || p.existencias <= 0).length;
     renderProducts();
 }
 
@@ -1131,7 +1142,7 @@ function sendWhatsAppOrder() {
 // RENDER CARD (Hermes style)
 // ============================================================
 function renderCard(p) {
-    const isOut = p.existencias <= 0;
+    const isOut = !p.existencias || p.existencias <= 0;
     const imgUrl = getProductImage(p.codigo);
     const cartKey = getCartKey(p);
 
